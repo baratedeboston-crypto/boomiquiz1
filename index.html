@@ -1,143 +1,917 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GabMusic 241</title>
-<style>
-body{margin:0;padding:12px 12px 76px;font-family:sans-serif;background:#0b0f14;color:#f3f6fa;touch-action:manipulation}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #283648}
-.logo{font-weight:900;font-size:18px;cursor:pointer}.logo span{background:#fcd116;color:#000;padding:2px 6px;border-radius:8px;font-size:11px}
-button{border:none;border-radius:8px;padding:8px 10px;font-weight:700;cursor:pointer;font-size:12px}
-.g{background:#009e49;color:#fff}.y{background:#fcd116;color:#000}.b{background:#3a75c4;color:#fff}.r{background:#e5484d;color:#fff}.d{background:#1d2938;color:#fff}
-.box{background:#141d29;border:1px solid #283648;border-radius:10px;padding:10px;margin-top:10px;font-size:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#0e151f;padding:7px 9px;border-radius:8px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-top:10px}
-.card{background:#141d29;border:1px solid #283648;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
-.modal.on{display:flex}.mcard{background:#141d29;border:1px solid #283648;border-radius:10px;padding:12px;width:100%;max-width:350px}
-input,select{width:100%;box-sizing:border-box;padding:8px;margin:6px 0;border-radius:7px;border:1px solid #283648;background:#0b0f14;color:#fff}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#111822;border-top:1px solid #283648;padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
-#ownBox{display:none;border-color:#fcd116}#ownBox.on{display:block}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bomi Quiz — Édition Adulte & Famille</title>
+
+  <!-- Google AdSense (chargé uniquement et activé hors profil enfant) -->
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1825177645700241"
+    crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #151f33;
+      --bg-card-hover: #1c2942;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --gold-light: #fff3b0;
+      --gold-mid: #fbbf24;
+      --gold-dark: #b45309;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+
+    body.mode-child {
+      --bg-dark: #0f2942;
+      --bg-card: #173a5e;
+      --bg-card-hover: #1f4c7a;
+      --accent: #facc15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #172544 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 40px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(21, 31, 51, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-drop {
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+    }
+    .brand-drop span { transform: rotate(45deg); font-size: 0.85rem; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* PIÈCE 3D DORÉE BRILLANTE */
+    .coin-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    .coin-3d {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, var(--gold-light) 0%, #fde047 22%, var(--gold-mid) 58%, var(--gold-dark) 100%);
+      border: 2px solid #f59e0b;
+      box-shadow:
+        inset -2px -2px 4px rgba(120, 53, 15, 0.7),
+        inset 2px 2px 3px rgba(255, 255, 255, 0.9),
+        0 3px 8px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(251, 191, 36, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #78350f;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coin-3d::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -60%;
+      width: 50%; height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+      transform: rotate(25deg);
+      animation: coinShine 3.2s infinite;
+    }
+
+    @keyframes coinShine {
+      0%, 60% { left: -60%; }
+      100% { left: 140%; }
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* MODULE VIDÉO RÉCOMPENSÉE (ADULTES) */
+    .reward-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .reward-pill.hidden { display: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #041221;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* CARTES & ÉCRANS */
+    .screen { display: none; flex-direction: column; gap: 14px; }
+    .screen.active { display: flex; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .badge-mode {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      transition: 0.15s ease;
+    }
+    .theme-card:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+    .theme-card .emoji { font-size: 1.6rem; margin-bottom: 6px; display: block; }
+    .theme-card h3 { font-size: 0.98rem; margin-bottom: 2px; }
+    .theme-card p { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* QUIZ GAMEPLAY */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-2), var(--gold-mid), var(--danger));
+      width: 100%;
+      transition: width 1s linear;
+    }
+
+    .question-text { font-size: 1.08rem; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.15); border-color: var(--accent); }
+    .option-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: var(--accent-2); }
+    .option-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); }
+
+    .hint-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .rationale-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    /* SHOP */
+    .shop-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .shop-item h4 { font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+    .shop-item p { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ADSENSE SLOT */
+    .ads-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .ads-box.hidden { display: none; }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .nav-btn.active { color: var(--text-main); border-color: var(--accent); background: rgba(56,189,248,0.15); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+    .video-sim {
+      height: 150px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      margin: 14px 0;
+      font-weight: 700;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 60;
+    }
+    .toast.show { display: block; }
+  </style>
 </head>
 <body>
-<header>
-  <div class="logo" id="logo">GabMusic <span>241</span></div>
-  <div>
-    <button type="button" class="d" onclick="openM('mRet')">Retrait</button>
-    <button type="button" class="g" onclick="openM('mPub')">+ Publier</button>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-drop"><span>B</span></div>
+        <span>Bomi Quiz</span>
+      </div>
+      <div class="header-actions">
+        <div class="coin-chip" title="Pièces virtuelles Bomi">
+          <div class="coin-3d">B</div>
+          <span id="coinBalance">150</span>
+        </div>
+        <button class="icon-btn" id="audioToggleBtn" title="Audio">🔊</button>
+        <button class="icon-btn" id="modeToggleBtn" title="Changer de profil (Adulte/Enfant)">👤</button>
+      </div>
+    </header>
+
+    <!-- MODULE VIDÉO RÉCOMPENSÉE (ADULTES UNIQUEMENT) -->
+    <section class="reward-pill" id="rewardBanner">
+      <div>
+        <div style="font-weight:800;font-size:0.92rem;">🎬 Bonus Vidéo Quotidien</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);" id="rewardStatusText">Regarde une courte vidéo pour +50 pièces</div>
+      </div>
+      <button class="btn-gold" id="watchAdBtn">+50 Pièces</button>
+    </section>
+
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <main class="screen active" id="screenHome">
+      <div class="card">
+        <span class="badge-mode" id="modeBadge">Mode Adulte • Freemium</span>
+        <h1 style="font-size:1.35rem;margin-bottom:6px;">Prêt pour le défi ?</h1>
+        <p style="font-size:0.86rem;color:var(--text-muted);">
+          Choisis l'un des 6 thèmes officiels. Tes pièces, ta série et tes scores sont sauvegardés hors-ligne.
+        </p>
+        <div style="display:flex;gap:12px;margin-top:12px;font-size:0.85rem;">
+          <span>🔥 Série : <strong id="streakCount">1</strong> j</span>
+          <span>⭐ XP : <strong id="xpCount">0</strong></span>
+        </div>
+      </div>
+
+      <div class="themes-grid" id="themesGrid"></div>
+
+      <!-- Emplacement AdSense Web (masqué en mode Enfant & Premium) -->
+      <div class="ads-box" id="adsenseContainer">
+        <div>Publicité (Google AdSense — ca-pub-1825177645700241)</div>
+        <ins class="adsbygoogle"
+             style="display:block;min-height:50px"
+             data-ad-client="ca-pub-1825177645700241"
+             data-ad-slot="1234567890"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+    </main>
+
+    <!-- ÉCRAN 2 : GAMEPLAY QUIZ -->
+    <section class="screen" id="screenQuiz">
+      <div class="card">
+        <div class="quiz-meta">
+          <span id="quizThemeLabel">Thème</span>
+          <span id="quizProgressLabel">1 / 3</span>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="question-text" id="questionText">...</div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="icon-btn" style="flex:1;padding:10px;" id="useHintBtn">💡 Indice (20 pièces)</button>
+          <button class="icon-btn" style="padding:10px;" id="quitQuizBtn">Quitter</button>
+        </div>
+
+        <div class="hint-box" id="hintBox" style="display:none;"></div>
+        <div class="rationale-box" id="rationaleBox" style="display:none;"></div>
+
+        <button class="btn-primary" id="nextQuestionBtn" style="width:100%;margin-top:12px;display:none;">Question suivante</button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : BOUTIQUE (FCFA / EUR) -->
+    <section class="screen" id="screenShop">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:4px;">Boutique Bomi Quiz</h2>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">
+          Tarifs FCFA (XAF) & EUR — Paiement Mobile Money / Carte (à valider côté serveur).
+        </p>
+
+        <div class="shop-item">
+          <div>
+            <h4><span class="coin-3d" style="width:18px;height:18px;font-size:9px;">B</span> 500 Pièces</h4>
+            <p>650 FCFA (0,99 €)</p>
+          </div>
+          <button class="btn-gold" onclick="buyPack(500, '650 FCFA')">Acheter</button>
+        </div>
+        <div class="shop-item">
+          <div>
+            <h4><span class="coin-3d" style="width:18px;height:18px;font-size:9px;">B</span> 1 200 Pièces</h4>
+            <p>1 300 FCFA (1,99 €)</p>
+          </div>
+          <button class="btn-gold" onclick="buyPack(1200, '1 300 FCFA')">Acheter</button>
+        </div>
+        <div class="shop-item">
+          <div>
+            <h4><span class="coin-3d" style="width:18px;height:18px;font-size:9px;">B</span> 3 200 Pièces</h4>
+            <p>3 250 FCFA (4,99 €)</p>
+          </div>
+          <button class="btn-gold" onclick="buyPack(3200, '3 250 FCFA')">Acheter</button>
+        </div>
+        <div class="shop-item">
+          <div>
+            <h4>👑 Bomi Premium Famille (Mensuel)</h4>
+            <p>Sans pub • 3 250 FCFA (4,99 €)</p>
+          </div>
+          <button class="btn-primary" onclick="activatePremium()">Activer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="screenHome">🏠 Accueil</button>
+      <button class="nav-btn" data-screen="screenShop">🛍️ Boutique</button>
+      <button class="nav-btn" id="profileInfoBtn">⚙️ Profil</button>
+    </nav>
   </div>
-</header>
 
-<div class="box" style="color:#9aa7b8">Libertis <b style="color:#fff">065724456</b> (multi-OK) • Publier <b style="color:#fff">1 000 FCFA</b> (validation requise) • Télécharger <b style="color:#fff">100 FCFA</b> (50/50 ; 100% GabMusic si post propriétaire) • Retrait min <b style="color:#fff">10 000 FCFA</b>.</div>
-<div class="box" id="waitBanner" style="display:none;border-left:4px solid #fcd116"></div>
-
-<section class="box" id="ownBox">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b style="color:#fcd116">ESPACE PROPRIÉTAIRE</b>
-    <div><button type="button" class="r" onclick="resetDb()">Vider</button> <button type="button" class="d" onclick="closeOwn()">Fermer</button></div>
+  <!-- MODAL LECTEUR VIDÉO RÉCOMPENSÉE -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal">
+      <h3>🎬 Publicité Récompensée</h3>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">
+        La musique du jeu est mise en pause pendant la lecture.
+      </p>
+      <div class="video-sim" id="videoCountdown">Lecture en cours... 5s</div>
+      <button class="btn-primary" id="closeAdBtn" disabled>Réclamer +50 pièces</button>
+    </div>
   </div>
-  <div id="notifTxt" style="margin-top:6px;color:#fcd116;font-weight:700"></div>
-  <div id="kpi" style="margin-top:6px"></div>
-  <div id="oWait"></div>
-  <div style="margin-top:8px">
-    <button type="button" class="y" onclick="cp('Bonjour [Artiste], votre son [Titre] sera dispo d\'ici 2 jours après paiement de 1 000 FCFA sur Libertis 065724456.')">Copier WA Attente (2j)</button>
-    <button type="button" class="g" onclick="cp('Bonjour [Artiste], paiement validé ! Votre son [Titre] est en ligne sur GabMusic 241 (100 FCFA/DL : 50/50 ; retrait min 10 000 FCFA).')">Copier WA Approuvé</button>
-  </div>
-  <div id="oAbo" style="margin-top:8px"></div>
-  <div id="oTx" style="margin-top:8px"></div>
-  <div id="oList" style="margin-top:8px"></div>
-</section>
 
-<div id="list"></div>
+  <div class="toast" id="toast"></div>
 
-<div class="modal" id="mPub" onclick="if(event.target===this)closeM('mPub')">
-  <form class="mcard" onsubmit="subSong(event)">
-    <b>Publier un son (1 000 FCFA)</b>
-    <input id="tTitre" required placeholder="Titre"><input id="tArt" required placeholder="Artiste">
-    <select id="tCat"><option>Afro</option><option>Urbain</option><option>Gospel</option><option>Traditionnel</option></select>
-    <input id="tTel" required placeholder="Numéro Libertis"><input id="tAud" type="file" accept="audio/*" required>
-    <button class="g" style="width:100%" type="submit">Envoyer</button>
-    <button class="d" style="width:100%;margin-top:6px" type="button" onclick="closeM('mPub')">Annuler</button>
-  </form>
-</div>
+  <!-- FIREBASE MODULAIRE (boomiquiz-8add2) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
 
-<div class="modal" id="mRet" onclick="if(event.target===this)closeM('mRet')">
-  <form class="mcard" onsubmit="subRet(event)">
-    <b>Retrait (Min. 10 000 FCFA)</b>
-    <input id="rTel" required placeholder="Numéro Libertis"><input id="rVal" type="number" min="10000" required placeholder="Montant >= 10000">
-    <button class="y" style="width:100%" type="submit">Envoyer WhatsApp</button>
-    <button class="d" style="width:100%;margin-top:6px" type="button" onclick="closeM('mRet')">Annuler</button>
-  </form>
-</div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDCx7jbxKNn3CnfiRiAekNE_msMAVN8VrY",
+      authDomain: "boomiquiz-8add2.firebaseapp.com",
+      projectId: "boomiquiz-8add2",
+      storageBucket: "boomiquiz-8add2.firebasestorage.app",
+      messagingSenderId: "693272227349",
+      appId: "1:693272227349:web:274194fda774b3225b681c",
+      measurementId: "G-NCCG8Y8GY1"
+    };
 
-<div class="modal" id="mOwn" onclick="if(event.target===this)closeM('mOwn')">
-  <form class="mcard" onsubmit="subOwn(event)">
-    <b>Code Propriétaire</b><input id="oCode" type="password" required placeholder="GAB241">
-    <button class="y" style="width:100%" type="submit">Ouvrir</button>
-    <button class="d" style="width:100%;margin-top:6px" type="button" onclick="closeM('mOwn')">Annuler</button>
-  </form>
-</div>
+    try {
+      const app = initializeApp(firebaseConfig);
+      isSupported().then((ok) => { if (ok) getAnalytics(app); });
+      window.__BOMI_FIREBASE_READY__ = true;
+    } catch (e) {
+      console.warn("Firebase offline fallback:", e);
+    }
+  </script>
 
-<div class="bar"><span id="pInfo" style="font-size:12px">Aucun son</span><button type="button" class="y" onclick="aud.src&&(aud.paused?aud.play():aud.pause())">Play/Pause</button><audio id="aud"></audio></div>
+  <script>
+    /* ============================================================
+       1. DONNÉES & ÉTAT LOCAL (Hors-ligne d'abord)
+       ============================================================ */
+    const STORAGE_KEY = "bomi_quiz_state_v1";
+    const defaultState = {
+      coins: 150,
+      xp: 0,
+      streak: 1,
+      mode: "adult", // "adult" | "child"
+      isPremium: false,
+      audioEnabled: true,
+      parentPin: "1234",
+      adClaimsToday: 0
+    };
 
-<script>
-const CODE="GAB241",LIB="065724456",WA="24165724456",PUB=1000,DL=100,MIN=10000,K="gab241_mini_v1";
-let own=false,taps=0,db={songs:[],wait:[],gab:0,art:0,abo:{},tx:[]};
-const aud=document.getElementById("aud");
-function load(){try{const x=JSON.parse(localStorage.getItem(K));if(x)db=Object.assign(db,x)}catch(e){}}
-function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}}
-function openM(id){document.getElementById(id).classList.add("on")}
-function closeM(id){document.getElementById(id).classList.remove("on")}
-function wa(m){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank","noopener")}
-function cp(t){navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copié")):prompt("Copier :",t)}
-function sLink(id){const u=new URL(location.href);u.searchParams.set("song",id);return u.toString()}
-document.getElementById("logo").onclick=()=>{taps++;clearTimeout(window._t);window._t=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;own?ownBox.classList.toggle("on"):openM("mOwn")}};
-function subOwn(e){e.preventDefault();if(oCode.value===CODE){own=true;oCode.value="";closeM("mOwn");ownBox.classList.add("on");drawOwn()}else alert("Code faux")}
-function closeOwn(){own=false;ownBox.classList.remove("on")}
-function publish(s,fee){s.ok=true;db.songs.unshift(s);db.gab+=fee;const k=s.art.toLowerCase();db.abo[k]=db.abo[k]||{nom:s.art,tel:s.tel,nb:0,paye:0};db.abo[k].nb++;db.abo[k].paye+=fee;if(fee)db.tx.unshift({t:"Pub",v:fee,n:s.titre+" ("+s.art+")"});}
-function subSong(e){
-  e.preventDefault();const f=tAud.files[0];if(!f)return;
-  const due=new Date(Date.now()+2*864e5).toLocaleDateString("fr-FR");
-  const s={id:Date.now(),titre:tTitre.value.trim(),art:tArt.value.trim(),cat:tCat.value,tel:tTel.value.trim(),url:URL.createObjectURL(f),own:own,due:due,ok:false};
-  if(own){publish(s,0);save();e.target.reset();closeM("mPub");draw();drawOwn();return}
-  db.wait.unshift(s);save();e.target.reset();closeM("mPub");draw();drawOwn();
-  alert("Disponible d'ici 2 jours (max "+due+") après paiement de 1 000 FCFA sur Libertis "+LIB+".");
-  wa("GabMusic 241 - Pub 1000F Libertis "+LIB+"\nTitre:"+s.titre+"\nArtiste:"+s.art+"\nTél:"+s.tel+"\nMax:"+due);
-}
-function approveS(id){if(!own)return;const i=db.wait.findIndex(x=>x.id===id);if(i<0)return;publish(db.wait.splice(i,1)[0],PUB);save();draw();drawOwn()}
-function refuseS(id){if(!own)return;db.wait=db.wait.filter(x=>x.id!==id);save();draw();drawOwn()}
-function delS(id){if(!own)return;db.songs=db.songs.filter(x=>x.id!==id);save();draw();drawOwn()}
-function resetDb(){if(!own||!confirm("Tout effacer ?"))return;db={songs:[],wait:[],gab:0,art:0,abo:{},tx:[]};save();draw();drawOwn()}
-function dlS(id){
-  const s=db.songs.find(x=>x.id===id&&x.ok);if(!s)return;
-  const g=s.own?DL:50,a=s.own?0:50;
-  if(!confirm("Télécharger "+s.titre+" (100 FCFA : "+a+" Artiste / "+g+" GabMusic) ?"))return;
-  db.gab+=g;db.art+=a;db.tx.unshift({t:"DL",v:DL,n:s.titre+" ("+a+"/"+g+")"});save();drawOwn();
-  const el=document.createElement("a");el.href=s.url;el.download=s.titre+".mp3";el.click();
-  wa("GabMusic 241 - DL 100F Libertis "+LIB+"\nTitre:"+s.titre+"\nPartage:"+a+"A/"+g+"G");
-}
-function shareS(id){const s=db.songs.find(x=>x.id===id&&x.ok);if(!s)return;const l=sLink(s.id);navigator.share?navigator.share({title:s.titre,text:s.titre+" - "+s.art+" : "+l,url:l}).catch(()=>cp(l)):cp(l)}
-function subRet(e){e.preventDefault();const v=+rVal.value;if(v<MIN)return alert("Min 10 000 FCFA");db.tx.unshift({t:"Retrait",v:v,n:rTel.value});save();drawOwn();closeM("mRet");wa("GabMusic 241 - Retrait "+v+"F Libertis "+rTel.value);e.target.reset()}
-function draw(){
-  waitBanner.style.display=db.wait.length?"block":"none";
-  if(db.wait.length)waitBanner.innerHTML="<b>En attente (2j max) :</b> "+db.wait.map(s=>s.titre+" ("+s.art+", max "+s.due+")").join(" • ");
-  const pub=db.songs.filter(s=>s.ok);
-  list.innerHTML=pub.length?'<div class="grid">'+pub.map(s=>'<div class="card"><b>'+s.titre+'</b><span style="color:#9aa7b8;font-size:12px">'+s.art+' • '+s.cat+' • '+(s.own?"100% GabMusic":"50/50")+'</span><div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="g" onclick="aud.src=\''+s.url+'\';aud.play();pInfo.textContent=\''+s.titre+' - '+s.art+'\'">Écouter</button><button type="button" class="y" onclick="dlS('+s.id+')">100F</button><button type="button" class="b" onclick="shareS('+s.id+')">Partager lien</button></div></div>').join("")+'</div>':'<div class="box" style="text-align:center;color:#9aa7b8">Aucun son publié.</div>';
-}
-function drawOwn(){
-  if(!own)return;
-  const abos=Object.values(db.abo);
-  notifTxt.textContent="Notification artiste en cours : "+db.wait.length+" demande(s)";
-  kpi.innerHTML="Sons:<b>"+db.songs.length+"</b> • GabMusic:<b>"+db.gab+"F</b> • Artistes:<b>"+db.art+"F</b> • Seuil:<b>"+Math.min(100,Math.round(db.gab/MIN*100))+"%</b>";
-  oWait.innerHTML=db.wait.length?db.wait.map(s=>'<div class="row"><span><b>'+s.titre+'</b> — '+s.art+' ('+s.tel+', max '+s.due+')</span><div><button type="button" class="g" onclick="approveS('+s.id+')">Approuver</button> <button type="button" class="r" onclick="refuseS('+s.id+')">Refuser</button></div></div>').join(""):'<div class="row">Aucune demande en cours</div>';
-  oAbo.innerHTML=abos.length?abos.map(a=>'<div class="row"><span><b>'+a.nom+'</b> ('+a.nb+' son(s), '+a.paye+'F)</span><span>'+a.tel+'</span></div>').join(""):'';
-  oTx.innerHTML=db.tx.slice(0,8).map(x=>'<div class="row"><span>'+x.t+' - '+x.n+'</span><b>'+x.v+'F</b></div>').join("");
-  oList.innerHTML=db.songs.map(s=>'<div class="row"><span>'+s.titre+' - '+s.art+'</span><div><button type="button" class="b" onclick="shareS('+s.id+')">Lien</button> <button type="button" class="r" onclick="delS('+s.id+')">Suppr</button></div></div>').join("");
-}
-load();if(new URLSearchParams(location.search).get("owner")===CODE){own=true;ownBox.classList.add("on")}draw();drawOwn();
-</script>
+    const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    const THEMES = [
+      { id: "gabon", title: "Gabon", emoji: "🇬🇦", desc: "Histoire, nature & culture", count: 50 },
+      { id: "afrique", title: "Afrique", emoji: "🌍", desc: "Empires & géopolitique", count: 50 },
+      { id: "monde", title: "Monde", emoji: "🗺️", desc: "Sciences & civilisations", count: 50 },
+      { id: "animes", title: "Animés", emoji: "⚔️", desc: "Shonen, seinen & studios", count: 50 },
+      { id: "sport", title: "Sport", emoji: "⚽", desc: "Records, Foot & JO", count: 50 },
+      { id: "documentaires", title: "Documentaires", emoji: "🎥", desc: "Nature & exploration", count: 50 }
+    ];
+
+    const QUESTIONS = {
+      gabon: [
+        { q: "En quelle année le parc national de la Lopé a-t-il été inscrit à l'UNESCO ?", options: ["2002", "2007", "2012", "2017"], answer: 1, hint: "Dans la seconde moitié des années 2000.", exp: "La Lopé a été inscrite en 2007 comme site mixte naturel et culturel." },
+        { q: "Quel est le fleuve le plus long du Gabon ?", options: ["Le Komo", "La Nyanga", "L'Ogooué", "Le Ntem"], answer: 2, hint: "Il traverse la majorité du pays d'est en ouest.", exp: "L'Ogooué mesure environ 1 200 km et se jette à Port-Gentil." },
+        { q: "Combien de provinces compte le Gabon ?", options: ["7", "8", "9", "10"], answer: 2, hint: "Moins de dix grandes régions.", exp: "Le Gabon est divisé en 9 provinces administratives." }
+      ],
+      afrique: [
+        { q: "Quel royaume médiéval avait pour capitale Koumbi Saleh ?", options: ["Empire du Ghana (Wagadou)", "Empire du Mali", "Empire Songhaï", "Dahomey"], answer: 0, hint: "Surnommé le pays de l'or.", exp: "Koumbi Saleh était la capitale du Wagadou." },
+        { q: "Quel est le plus haut sommet d'Afrique ?", options: ["Mont Kenya", "Kilimandjaro", "Mont Cameroun", "Mont Stanley"], answer: 1, hint: "Il est situé en Tanzanie.", exp: "Le Kilimandjaro culmine à 5 895 mètres." }
+      ],
+      monde: [
+        { q: "Quel traité de 1648 a mis fin à la guerre de Trente Ans ?", options: ["Utrecht", "Paix de Westphalie", "Tordesillas", "Congrès de Vienne"], answer: 1, hint: "Une région historique d'Allemagne.", exp: "La paix de Westphalie fonde la souveraineté étatique moderne." },
+        { q: "Quelle est la fosse océanique la plus profonde de la planète ?", options: ["Porto Rico", "Tonga", "Mariannes", "Java"], answer: 2, hint: "Dans l'ouest de l'océan Pacifique.", exp: "Challenger Deep frôle les 11 000 m de profondeur." }
+      ],
+      animes: [
+        { q: "Dans 'Death Note', quelle est la véritable identité de L ?", options: ["Nate River", "Mihael Keehl", "L Lawliet", "Soichiro Yagami"], answer: 2, hint: "Révélé dans le databook 'How to Read'.", exp: "Son nom complet est L Lawliet." },
+        { q: "Quel studio a produit les 3 premières saisons de 'L'Attaque des Titans' ?", options: ["MAPPA", "Wit Studio", "Bones", "Madhouse"], answer: 1, hint: "Aussi connu pour Vinland Saga S1.", exp: "Wit Studio a animé les saisons 1 à 3 avant MAPPA." }
+      ],
+      sport: [
+        { q: "Qui détient le record de buts en Coupe du monde masculine ?", options: ["Ronaldo Nazário", "Miroslav Klose", "Just Fontaine", "Pelé"], answer: 1, hint: "Attaquant allemand (2002-2014).", exp: "Miroslav Klose a marqué 16 buts en phase finale." },
+        { q: "Quelle est la distance officielle d'un marathon ?", options: ["40,000 km", "42,195 km", "42,500 km", "43,195 km"], answer: 1, hint: "Fixée aux JO de Londres en 1908.", exp: "Exactement 42,195 km." }
+      ],
+      documentaires: [
+        { q: "Quel naturaliste britannique est célèbre pour 'Planète Terre' ?", options: ["David Attenborough", "Michael Moore", "Werner Herzog", "Luc Jacquet"], answer: 0, hint: "La voix emblématique de la BBC.", exp: "Sir David Attenborough incarne le documentaire naturaliste." },
+        { q: "Quel documentaire de 2018 suit Alex Honnold sur El Capitan ?", options: ["The Dawn Wall", "Meru", "Free Solo", "14 Peaks"], answer: 2, hint: "Oscar du meilleur documentaire en 2019.", exp: "Free Solo retrace son ascension sans corde." }
+      ]
+    };
+
+    /* ============================================================
+       2. SYSTÈME AUDIO ADAPTATIF (Web Audio API — sans MP3 externe)
+       ============================================================ */
+    let audioCtx = null;
+    let musicInterval = null;
+    let currentTrack = null; // "lobby" | "gameplay"
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playNote(freq, duration = 0.25, volume = 0.04, type = "sine") {
+      if (!state.audioEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function startTrack(track) {
+      if (currentTrack === track) return;
+      stopMusic();
+      currentTrack = track;
+      if (!state.audioEnabled) return;
+      ensureAudio();
+
+      const lobbyNotes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63]; // Doux & ambiant
+      const gameNotes  = [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66]; // Plus rythmé
+      let idx = 0;
+
+      musicInterval = setInterval(() => {
+        if (!state.audioEnabled) return;
+        if (track === "lobby") {
+          playNote(lobbyNotes[idx % lobbyNotes.length], 0.9, 0.025, "sine");
+        } else {
+          playNote(gameNotes[idx % gameNotes.length], 0.32, 0.032, "triangle");
+        }
+        idx++;
+      }, track === "lobby" ? 900 : 420);
+    }
+
+    function stopMusic() {
+      if (musicInterval) { clearInterval(musicInterval); musicInterval = null; }
+      currentTrack = null;
+    }
+
+    function playCoinSfx() {
+      ensureAudio();
+      playNote(880, 0.12, 0.06, "sine");
+      setTimeout(() => playNote(1318.5, 0.25, 0.06, "sine"), 90);
+    }
+
+    /* ============================================================
+       3. INTERFACE & LOGIQUE DU JEU
+       ============================================================ */
+    let activeTheme = null;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let timer = null;
+    let timeLeft = 20;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function renderUI() {
+      $("coinBalance").textContent = state.coins;
+      $("streakCount").textContent = state.streak;
+      $("xpCount").textContent = state.xp;
+      $("audioToggleBtn").textContent = state.audioEnabled ? "🔊" : "🔇";
+
+      const isChild = state.mode === "child";
+      document.body.classList.toggle("mode-child", isChild);
+      $("modeBadge").textContent = isChild
+        ? "Mode Enfant • Zéro Publicité"
+        : (state.isPremium ? "Mode Adulte • Premium Sans Pub" : "Mode Adulte • Freemium");
+
+      // Séparation stricte Enfant / Adulte pour les pubs
+      const showAds = !isChild && !state.isPremium;
+      $("rewardBanner").classList.toggle("hidden", !showAds);
+      $("adsenseContainer").classList.toggle("hidden", !showAds);
+      $("modeToggleBtn").textContent = isChild ? "🧒" : "👤";
+    }
+
+    function renderThemes() {
+      const grid = $("themesGrid");
+      grid.innerHTML = THEMES.map(t => `
+        <button class="theme-card" onclick="startQuiz('${t.id}')">
+          <span class="emoji">${t.emoji}</span>
+          <h3>${t.title}</h3>
+          <p>${t.desc} • ${t.count} Q</p>
+        </button>
+      `).join("");
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $(screenId).classList.add("active");
+      document.querySelectorAll(".nav-btn[data-screen]").forEach(b => {
+        b.classList.toggle("active", b.dataset.screen === screenId);
+      });
+      if (screenId === "screenQuiz") startTrack("gameplay");
+      else startTrack("lobby");
+    }
+
+    window.startQuiz = (themeId) => {
+      activeTheme = THEMES.find(t => t.id === themeId);
+      activeQuestions = QUESTIONS[themeId] || QUESTIONS.gabon;
+      qIndex = 0;
+      switchScreen("screenQuiz");
+      loadQuestion();
+    };
+
+    function loadQuestion() {
+      clearInterval(timer);
+      const q = activeQuestions[qIndex];
+      $("quizThemeLabel").textContent = `${activeTheme.emoji} ${activeTheme.title}`;
+      $("quizProgressLabel").textContent = `${qIndex + 1} / ${activeQuestions.length}`;
+      $("questionText").textContent = q.q;
+      $("hintBox").style.display = "none";
+      $("rationaleBox").style.display = "none";
+      $("nextQuestionBtn").style.display = "none";
+      $("useHintBtn").disabled = false;
+
+      $("optionsList").innerHTML = q.options.map((opt, idx) =>
+        `<button class="option-btn" onclick="selectAnswer(${idx})">${opt}</button>`
+      ).join("");
+
+      timeLeft = 20;
+      $("timerFill").style.width = "100%";
+      timer = setInterval(() => {
+        timeLeft--;
+        $("timerFill").style.width = `${(timeLeft / 20) * 100}%`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          revealAnswer(-1);
+        }
+      }, 1000);
+    }
+
+    window.selectAnswer = (idx) => {
+      clearInterval(timer);
+      revealAnswer(idx);
+    };
+
+    function revealAnswer(selectedIdx) {
+      const q = activeQuestions[qIndex];
+      const buttons = $("optionsList").querySelectorAll(".option-btn");
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add("correct");
+        else if (i === selectedIdx) b.classList.add("wrong");
+      });
+
+      if (selectedIdx === q.answer) {
+        state.coins += 15;
+        state.xp += 30;
+        playCoinSfx();
+        showToast("Bonne réponse ! +15 pièces & +30 XP");
+      } else {
+        showToast(selectedIdx === -1 ? "Temps écoulé !" : "Mauvaise réponse !");
+      }
+      saveState();
+      renderUI();
+
+      $("rationaleBox").textContent = q.exp;
+      $("rationaleBox").style.display = "block";
+      $("nextQuestionBtn").style.display = "block";
+      $("nextQuestionBtn").textContent = qIndex < activeQuestions.length - 1 ? "Question suivante" : "Terminer le quiz";
+    }
+
+    $("nextQuestionBtn").onclick = () => {
+      if (qIndex < activeQuestions.length - 1) {
+        qIndex++;
+        loadQuestion();
+      } else {
+        showToast("Quiz terminé ! Retour à l'accueil.");
+        switchScreen("screenHome");
+      }
+    };
+
+    $("useHintBtn").onclick = () => {
+      if (state.coins < 20) return showToast("Pas assez de pièces (20 requis).");
+      state.coins -= 20;
+      saveState();
+      renderUI();
+      $("hintBox").textContent = "💡 Indice : " + activeQuestions[qIndex].hint;
+      $("hintBox").style.display = "block";
+      $("useHintBtn").disabled = true;
+    };
+
+    $("quitQuizBtn").onclick = () => {
+      clearInterval(timer);
+      switchScreen("screenHome");
+    };
+
+    /* ============================================================
+       4. BOUTIQUE & PUBLICITÉ RÉCOMPENSÉE
+       ============================================================ */
+    window.buyPack = (amount, priceLabel) => {
+      if (state.mode === "child") return showToast("Achats désactivés en Mode Enfant.");
+      state.coins += amount;
+      saveState();
+      renderUI();
+      playCoinSfx();
+      showToast(`Pack simulé (${priceLabel}) : +${amount} pièces !`);
+    };
+
+    window.activatePremium = () => {
+      if (state.mode === "child") return showToast("Réservé à l'Espace Parent.");
+      state.isPremium = true;
+      saveState();
+      renderUI();
+      showToast("Bomi Premium Famille activé (sans pub) !");
+    };
+
+    $("watchAdBtn").onclick = () => {
+      if (state.adClaimsToday >= 5) return showToast("Limite quotidienne atteinte (5/5).");
+      stopMusic(); // Coupure auto de la musique pendant la pub
+      $("adModal").classList.add("open");
+      $("closeAdBtn").disabled = true;
+      let sec = 5;
+      $("videoCountdown").textContent = `Lecture en cours... ${sec}s`;
+      const adTimer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          $("videoCountdown").textContent = `Lecture en cours... ${sec}s`;
+        } else {
+          clearInterval(adTimer);
+          $("videoCountdown").textContent = "✅ Vidéo terminée ! Bonus prêt.";
+          $("closeAdBtn").disabled = false;
+        }
+      }, 1000);
+    };
+
+    $("closeAdBtn").onclick = () => {
+      $("adModal").classList.remove("open");
+      state.coins += 50;
+      state.adClaimsToday += 1;
+      saveState();
+      renderUI();
+      playCoinSfx();
+      startTrack("lobby");
+      showToast("+50 pièces ajoutées !");
+    };
+
+    /* ============================================================
+       5. CONTRÔLES AUDIO & AGE GATE (PIN PARENTAL)
+       ============================================================ */
+    $("audioToggleBtn").onclick = () => {
+      state.audioEnabled = !state.audioEnabled;
+      saveState();
+      renderUI();
+      if (state.audioEnabled) startTrack($("screenQuiz").classList.contains("active") ? "gameplay" : "lobby");
+      else stopMusic();
+    };
+
+    $("modeToggleBtn").onclick = () => {
+      if (state.mode === "child") {
+        const pin = prompt("Entrez le code PIN parental (défaut : 1234) :");
+        if (pin !== state.parentPin) return showToast("Code PIN incorrect.");
+        state.mode = "adult";
+      } else {
+        state.mode = "child";
+      }
+      saveState();
+      renderUI();
+      showToast(state.mode === "child" ? "Mode Enfant activé (Zéro pub)." : "Mode Adulte activé.");
+    };
+
+    document.querySelectorAll(".nav-btn[data-screen]").forEach(btn => {
+      btn.onclick = () => switchScreen(btn.dataset.screen);
+    });
+
+    $("profileInfoBtn").onclick = () => {
+      showToast(`Profil ${state.mode === "child" ? "Enfant" : "Adulte"} • Firebase boomiquiz-8add2`);
+    };
+
+    // Init
+    renderThemes();
+    renderUI();
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+    document.body.addEventListener("pointerdown", () => {
+      if (!currentTrack && state.audioEnabled) startTrack("lobby");
+    }, { once: true });
+  </script>
 </body>
-  </html>
-  
+</html>
