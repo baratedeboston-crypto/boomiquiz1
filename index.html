@@ -44,15 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Mode Quiz plein écran : on masque tout ce qui gêne */
-    body.in-quiz { padding-bottom: 24px; }
-    body.in-quiz .account-bar,
-    body.in-quiz .net-bar,
-    body.in-quiz .sub-tabs,
-    body.in-quiz .reward-pill,
-    body.in-quiz .bottom-dock,
-    body.in-quiz .ads-box { display: none !important; }
-
     /* SPLASH VIVANT EN BOUCLE */
     .splash-screen {
       position: fixed; inset: 0; z-index: 200;
@@ -192,31 +183,67 @@
     .diff-hard { background: rgba(249,115,22,0.24); color: #fdba74; }
     .diff-expert { background: rgba(239,68,68,0.25); color: #fca5a5; }
 
-    .card { background: rgba(15,23,42,0.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    /* ============================================================
+       VRAI PLEIN ÉCRAN POUR LE NIVEAU
+       ============================================================ */
+    #screenQuiz.active {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      padding: 18px;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, #133b66 0%, #071426 70%);
+      justify-content: space-between;
+    }
+
+    .quiz-fullscreen-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card { background: rgba(15,23,42,0.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .timer-pill { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45); color: #fde047; font-weight: 900; font-size: 0.84rem; padding: 5px 10px; border-radius: 999px; }
     .timer-pill.danger { background: rgba(239,68,68,0.22); border-color: var(--danger); color: #fca5a5; }
     .timer-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
     .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg,#22c55e,#eab308,#ef4444); transition: width 0.9s linear; }
     .q-badge { background: rgba(56,189,248,0.15); color: var(--accent); font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .q-text { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+    .q-text { font-size: 1.12rem; font-weight: 700; line-height: 1.48; }
 
-    /* 3 BONUS DANS LE JEU */
     .lifelines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .life-btn {
-      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); color: #e0f2fe;
-      border-radius: 12px; padding: 8px 6px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
-    }
+    .life-btn { background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); color: #e0f2fe; border-radius: 12px; padding: 9px 6px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
     .life-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .hint-box { display: none; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); color: #fef08a; border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; }
+    .hint-box { display: none; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); color: #fef08a; border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; }
 
-    .choices { display: flex; flex-direction: column; gap: 8px; }
-    .choice-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 12px 14px; border-radius: 13px; cursor: pointer; font-size: 0.92rem; }
+    .choices { display: flex; flex-direction: column; gap: 9px; }
+    .choice-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 13px 15px; border-radius: 14px; cursor: pointer; font-size: 0.95rem; }
     .choice-btn.hidden-opt { opacity: 0.2; pointer-events: none; text-decoration: line-through; }
-    .choice-btn.correct { background: rgba(34,197,94,0.25); border-color: #22c55e; color: #bbf7d0; font-weight: 700; }
-    .choice-btn.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; color: #fca5a5; }
-    .explanation { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 12px 12px 0; font-size: 0.83rem; display: none; }
-    .btn-next { background: linear-gradient(135deg,#10b981,#059669); color: #fff; border: none; padding: 12px; border-radius: 13px; font-weight: 800; cursor: pointer; display: none; }
+    .choice-btn.correct { background: rgba(34,197,94,0.28); border-color: #22c55e; color: #dcfce7; font-weight: 700; }
+    .choice-btn.wrong { background: rgba(239,68,68,0.28); border-color: #ef4444; color: #fecaca; }
+    .explanation { background: rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 11px 13px; border-radius: 0 12px 12px 0; font-size: 0.85rem; display: none; }
+
+    .quiz-footer { position: sticky; bottom: 0; padding-top: 8px; }
+    .btn-next {
+      width: 100%; background: linear-gradient(135deg,#fde047,#f59e0b); color: #451a03;
+      border: none; padding: 15px; border-radius: 16px; font-weight: 900; font-size: 0.98rem;
+      cursor: pointer; display: none; box-shadow: 0 8px 24px rgba(245,158,11,0.45);
+    }
+
+    /* CANVAS FEUX D'ARTIFICE */
+    #fireworksCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 160; display: none;
+    }
+    #fireworksCanvas.active { display: block; }
 
     .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .list-item h4 { font-size: 0.9rem; }
@@ -239,15 +266,17 @@
     .dock-btn.active { color: var(--accent); background: rgba(56,189,248,0.14); }
     .dock-play { background: linear-gradient(135deg,#fde047,#f59e0b); color: #451a03; border: none; border-radius: 16px; padding: 12px 10px; font-weight: 900; font-size: 0.84rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transform: translateY(-6px); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 180; }
     .modal-backdrop.open { display: flex; }
     .modal { width: 100%; max-width: 360px; background: #0f172a; border: 1px solid var(--border); border-radius: 20px; padding: 20px; text-align: center; }
     .video-sim { height: 120px; border-radius: 14px; background: linear-gradient(135deg,#0b1120,#1e293b); border: 1px solid var(--accent); display: grid; place-items: center; margin: 14px 0; font-weight: 700; }
-    .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--accent); color: var(--text-main); padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: none; z-index: 120; white-space: nowrap; }
+    .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--accent); color: var(--text-main); padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: none; z-index: 190; white-space: nowrap; }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
+
+  <canvas id="fireworksCanvas"></canvas>
 
   <!-- SPLASH -->
   <div class="splash-screen" id="splashScreen">
@@ -255,7 +284,7 @@
     <div class="ripple"></div>
     <div class="ripple r2"></div>
     <div class="splash-title">BOMI QUIZ</div>
-    <div class="splash-sub">5 questions / niveau • Moyenne 2.5/5 requise</div>
+    <div class="splash-sub">Thèmes mélangés • 5 questions / niveau</div>
     <div class="splash-timer" id="splashElapsed">Ambiance active • 00:00</div>
     <button class="splash-skip" id="skipSplashBtn">Entrer sur la route →</button>
     <div class="waves-bg"><div class="wave w1"></div><div class="wave w2"></div></div>
@@ -275,7 +304,6 @@
       </div>
     </header>
 
-    <!-- CADEAU ACTIVÉ EN DIRECT -->
     <div class="active-gift-banner" id="activeGiftBanner">
       <span id="activeGiftLabel">🎁 Cadeau activé</span>
       <span>ACTIF</span>
@@ -327,7 +355,7 @@
         <div class="map-header">
           <div>
             <h2 style="font-size:1.02rem;">Route Infinie du Savoir</h2>
-            <p style="font-size:0.7rem;color:var(--text-muted);">5 questions / niveau • Moyenne ≥ 2.5/5 pour passer</p>
+            <p style="font-size:0.7rem;color:var(--text-muted);">Thèmes mélangés • 5 questions • Moyenne ≥ 2.5/5</p>
           </div>
           <span style="font-size:0.74rem;background:rgba(56,189,248,0.2);color:#e0f2fe;padding:5px 10px;border-radius:999px;font-weight:800;" id="progressText">Niv. 1 ∞</span>
         </div>
@@ -339,27 +367,32 @@
       </div>
     </main>
 
-    <!-- QUIZ ÉPURÉ (5 QUESTIONS / NIVEAU + 3 BONUS) -->
+    <!-- QUIZ VRAI PLEIN ÉCRAN -->
     <section class="screen" id="screenQuiz">
-      <div class="card">
-        <div class="quiz-top">
-          <button class="icon-btn" style="width:auto;padding:0 11px;" onclick="quitQuiz()">← Route</button>
-          <span class="q-badge" id="levelBadgeTag">NIVEAU 1 • Q 1/5</span>
-          <div class="timer-pill" id="timerPill">⏱️ <span id="timerSec">20</span>s</div>
-        </div>
-        <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+      <div class="quiz-fullscreen-inner">
+        <div class="card">
+          <div class="quiz-top">
+            <button class="icon-btn" style="width:auto;padding:0 12px;" onclick="quitQuiz()">← Quitter</button>
+            <span class="q-badge" id="levelBadgeTag">NIVEAU 1 • Q 1/5</span>
+            <div class="timer-pill" id="timerPill">⏱️ <span id="timerSec">20</span>s</div>
+          </div>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
 
-        <div class="lifelines" id="lifelinesBar">
-          <button class="life-btn" id="btn5050" onclick="useFiftyFifty()">✂️ 50/50 (<span id="cnt5050">1</span>)</button>
-          <button class="life-btn" id="btnHint" onclick="useHint()">💡 Indice (<span id="cntHint">1</span>)</button>
-          <button class="life-btn" id="btnFriend" onclick="useFriend()">📞 Ami (<span id="cntFriend">1</span>)</button>
-        </div>
-        <div class="hint-box" id="hintBox"></div>
+          <div class="lifelines" id="lifelinesBar">
+            <button class="life-btn" id="btn5050" onclick="useFiftyFifty()">✂️ 50/50 (<span id="cnt5050">1</span>)</button>
+            <button class="life-btn" id="btnHint" onclick="useHint()">💡 Indice (<span id="cntHint">1</span>)</button>
+            <button class="life-btn" id="btnFriend" onclick="useFriend()">📞 Ami (<span id="cntFriend">1</span>)</button>
+          </div>
+          <div class="hint-box" id="hintBox"></div>
 
-        <h3 class="q-text" id="questionBox">Chargement...</h3>
-        <div class="choices" id="choicesBox"></div>
-        <div class="explanation" id="explanationBox"></div>
-        <button class="btn-next" id="nextStepBtn">Question suivante →</button>
+          <h3 class="q-text" id="questionBox">Chargement...</h3>
+          <div class="choices" id="choicesBox"></div>
+          <div class="explanation" id="explanationBox"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn-next" id="nextStepBtn">Suivant →</button>
+        </div>
       </div>
     </section>
 
@@ -499,28 +532,16 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "bomi_odyssey_v7";
+    const STORAGE_KEY = "bomi_odyssey_v8";
     const MOOV_NUMBER = "065724456";
     const todayKey = new Date().toISOString().slice(0, 10);
 
     const defaultState = {
-      coins: 0,
-      currentLevel: 1,
-      gifts: [],
-      activeGift: "",
-      lifelines: { fifty: 1, hint: 1, friend: 1 }, // 3 bonus minimum pour chaque nouveau joueur
-      mode: "adult",
-      isPremium: false,
-      audioEnabled: true,
-      remindersEnabled: true,
-      parentPin: "1234",
-      adClaimsToday: 0,
-      dailyDate: todayKey,
-      levelsWonToday: 0,
-      duelsWonToday: 0,
-      claimedDaily: {},
-      duelsCompleted: {},
-      pendingMoovRefs: []
+      coins: 0, currentLevel: 1, gifts: [], activeGift: "",
+      lifelines: { fifty: 1, hint: 1, friend: 1 },
+      mode: "adult", isPremium: false, audioEnabled: true, remindersEnabled: true,
+      parentPin: "1234", adClaimsToday: 0, dailyDate: todayKey,
+      levelsWonToday: 0, duelsWonToday: 0, claimedDaily: {}, duelsCompleted: {}, pendingMoovRefs: []
     };
 
     const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
@@ -541,20 +562,31 @@
       updateUI(); renderMap();
     };
 
+    /* BANQUE MULTI-THÈMES MÉLANGÉS */
     const BANK = [
-      { diff: 1, cat: "GABON", icon: "🇬🇦", q: "Quelle est la capitale du Gabon ?", opts: ["Port-Gentil", "Libreville", "Franceville", "Oyem"], ans: 1, exp: "Libreville est la capitale du Gabon." },
-      { diff: 1, cat: "GABON", icon: "🌊", q: "Quel est le fleuve le plus long du Gabon ?", opts: ["Le Komo", "La Nyanga", "L'Ogooué", "Le Ntem"], ans: 2, exp: "L'Ogooué mesure environ 1 200 km." },
-      { diff: 1, cat: "AFRIQUE", icon: "🌍", q: "Combien de continents compte la Terre ?", opts: ["5", "6", "7", "8"], ans: 2, exp: "7 continents." },
-      { diff: 1, cat: "SPORT", icon: "⚽", q: "Combien de joueurs par équipe au football ?", opts: ["9", "10", "11", "12"], ans: 2, exp: "11 joueurs." },
-      { diff: 1, cat: "NATURE", icon: "🌴", q: "Quel parc national gabonais est célèbre pour ses gorilles ?", opts: ["Loango", "Akanda", "Ivindo", "Pongara"], ans: 0, exp: "Loango est célèbre pour sa faune." },
-      { diff: 2, cat: "GABON", icon: "🇬🇦", q: "Année d'inscription de la Lopé à l'UNESCO ?", opts: ["2002", "2007", "2012", "2017"], ans: 1, exp: "2007." },
-      { diff: 2, cat: "AFRIQUE", icon: "👑", q: "Capitale de l'ancien Empire du Ghana ?", opts: ["Tombouctou", "Koumbi Saleh", "Djenné", "Gao"], ans: 1, exp: "Koumbi Saleh." },
-      { diff: 2, cat: "MONDE", icon: "🗺️", q: "Océan de la Fosse des Mariannes ?", opts: ["Pacifique", "Atlantique", "Indien", "Arctique"], ans: 0, exp: "Océan Pacifique." },
-      { diff: 2, cat: "ANIMÉS", icon: "🗡️", q: "Nom complet de L dans Death Note ?", opts: ["Nate River", "Mihael Keehl", "L Lawliet", "Light Yagami"], ans: 2, exp: "L Lawliet." },
-      { diff: 2, cat: "SCIENCES", icon: "⚡", q: "Symbole chimique de l'or ?", opts: ["Ag", "Au", "Fe", "Go"], ans: 1, exp: "Au (Aurum)." },
-      { diff: 3, cat: "SPORT", icon: "🏆", q: "Record de buts en Coupe du Monde masculine ?", opts: ["Ronaldo", "Miroslav Klose", "Pelé", "Messi"], ans: 1, exp: "Miroslav Klose (16 buts)." },
-      { diff: 3, cat: "MONDE", icon: "📜", q: "Traité de 1648 mettant fin à la guerre de Trente Ans ?", opts: ["Utrecht", "Westphalie", "Tordesillas", "Vienne"], ans: 1, exp: "Paix de Westphalie." }
+      { diff: 1, cat: "CULTURE • GABON", icon: "🇬🇦", q: "Quelle est la capitale du Gabon ?", opts: ["Port-Gentil", "Libreville", "Franceville", "Oyem"], ans: 1, exp: "Libreville est la capitale du Gabon." },
+      { diff: 1, cat: "ANIMAUX", icon: "🐘", q: "Quel animal terrestre possède la plus longue trompe ?", opts: ["Le tapir", "L'éléphant", "Le sanglier", "L'hippopotame"], ans: 1, exp: "L'éléphant." },
+      { diff: 1, cat: "ANIMÉS", icon: "🍥", q: "Quel est le rêve de Naruto Uzumaki ?", opts: ["Devenir pirate", "Devenir Hokage", "Devenir roi", "Devenir chevalier"], ans: 1, exp: "Devenir Hokage de Konoha." },
+      { diff: 1, cat: "PAYS", icon: "🇯🇵", q: "Quel pays est surnommé le Pays du Soleil-Levant ?", opts: ["Corée du Sud", "Japon", "Thaïlande", "Chine"], ans: 1, exp: "Le Japon." },
+      { diff: 1, cat: "SPORT", icon: "⚽", q: "Combien de joueurs par équipe sur le terrain au football ?", opts: ["9", "10", "11", "12"], ans: 2, exp: "11 joueurs." },
+      { diff: 2, cat: "ANIMAUX", icon: "🐆", q: "Quel félin est le plus rapide sur courte distance ?", opts: ["Le lion", "Le guépard", "Le jaguar", "Le lynx"], ans: 1, exp: "Le guépard." },
+      { diff: 2, cat: "ANIMÉS", icon: "🗡️", q: "Quel est le vrai nom complet de L dans Death Note ?", opts: ["Nate River", "Mihael Keehl", "L Lawliet", "Light Yagami"], ans: 2, exp: "L Lawliet." },
+      { diff: 2, cat: "PAYS", icon: "🇧🇷", q: "Quelle langue officielle parle-t-on au Brésil ?", opts: ["Espagnol", "Portugais", "Français", "Italien"], ans: 1, exp: "Le portugais." },
+      { diff: 2, cat: "CULTURE • AFRIQUE", icon: "👑", q: "Quelle ville était la capitale de l'ancien Empire du Ghana ?", opts: ["Tombouctou", "Koumbi Saleh", "Djenné", "Gao"], ans: 1, exp: "Koumbi Saleh." },
+      { diff: 2, cat: "SCIENCES", icon: "🪐", q: "Quelle planète est surnommée la planète rouge ?", opts: ["Vénus", "Mars", "Jupiter", "Saturne"], ans: 1, exp: "Mars." },
+      { diff: 3, cat: "ANIMÉS", icon: "🏴‍☠️", q: "Quel est le fruit du démon de Monkey D. Luffy ?", opts: ["Mera Mera", "Gomu Gomu", "Ope Ope", "Yami Yami"], ans: 1, exp: "Le Gomu Gomu no Mi." },
+      { diff: 3, cat: "PAYS", icon: "🇨🇦", q: "Quelle est la capitale du Canada ?", opts: ["Toronto", "Vancouver", "Ottawa", "Montréal"], ans: 2, exp: "Ottawa." },
+      { diff: 3, cat: "HISTOIRE", icon: "📜", q: "Quel traité de 1648 a mis fin à la guerre de Trente Ans ?", opts: ["Utrecht", "Westphalie", "Tordesillas", "Vienne"], ans: 1, exp: "La paix de Westphalie." }
     ];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     function getDifficultyMeta(level) {
       if (level <= 2) return { label: "Facile", cls: "diff-easy", time: 22, tier: 1 };
@@ -563,22 +595,75 @@
       return { label: "Expert", cls: "diff-expert", time: 12, tier: 3 };
     }
 
-    function getLevelPack(level) {
-      const meta = getDifficultyMeta(level);
-      const pool = BANK.filter(q => q.diff <= meta.tier);
-      const qs = [];
-      for (let i = 0; i < 5; i++) {
-        qs.push(pool[(level * 3 + i) % pool.length]);
+    function buildMixedQuestions(tier, count = 5) {
+      const pool = BANK.filter(q => q.diff <= tier);
+      const shuffled = shuffleArray(pool);
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const base = shuffled[i % shuffled.length];
+        const indexedOpts = base.opts.map((txt, idx) => ({ txt, isCorrect: idx === base.ans }));
+        const mixedOpts = shuffleArray(indexedOpts);
+        out.push({
+          cat: base.cat,
+          icon: base.icon,
+          q: base.q,
+          opts: mixedOpts.map(o => o.txt),
+          ans: mixedOpts.findIndex(o => o.isCorrect),
+          exp: base.exp
+        });
       }
-      const head = qs[0];
-      return { id: level, title: `Étape ${level}`, cat: head.cat, icon: head.icon, time: meta.time, diff: meta, qs };
+      return out;
     }
 
     const DUELS = [
-      { id: "d1", opponent: "Moussa (Libreville)", targetScore: 2, reward: 25, qs: [BANK[0], BANK[5], BANK[7]] },
-      { id: "d2", opponent: "Sofia (Dakar)", targetScore: 2, reward: 25, qs: [BANK[1], BANK[6], BANK[10]] },
-      { id: "d3", opponent: "Lucas (Lyon)", targetScore: 3, reward: 35, qs: [BANK[8], BANK[10], BANK[11]] }
+      { id: "d1", opponent: "Moussa (Libreville)", targetScore: 2, reward: 25 },
+      { id: "d2", opponent: "Sofia (Dakar)", targetScore: 2, reward: 25 },
+      { id: "d3", opponent: "Lucas (Lyon)", targetScore: 3, reward: 35 }
     ];
+
+    /* FEUX D'ARTIFICE CANVAS */
+    const fwCanvas = document.getElementById("fireworksCanvas");
+    const fwCtx = fwCanvas.getContext("2d");
+    let fwParticles = [], fwAnimId = null;
+
+    function resizeFw() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeFw);
+    resizeFw();
+
+    function launchFireworks() {
+      const colors = ["#fde047", "#38bdf8", "#22c55e", "#f472b6", "#fb923c", "#a78bfa"];
+      for (let b = 0; b < 3; b++) {
+        const cx = window.innerWidth * (0.22 + b * 0.28);
+        const cy = window.innerHeight * (0.26 + (b % 2) * 0.14);
+        for (let i = 0; i < 34; i++) {
+          const ang = (Math.PI * 2 * i) / 34;
+          const spd = 2.2 + Math.random() * 4.5;
+          fwParticles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 55 + Math.random() * 25,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+      fwCanvas.classList.add("active");
+      if (!fwAnimId) loopFireworks();
+    }
+
+    function loopFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwParticles = fwParticles.filter(p => p.life > 0);
+      for (const p of fwParticles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 1;
+        fwCtx.globalAlpha = Math.max(0, p.life / 70);
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath(); fwCtx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+      if (fwParticles.length > 0) fwAnimId = requestAnimationFrame(loopFireworks);
+      else { fwAnimId = null; fwCanvas.classList.remove("active"); }
+    }
 
     /* AUDIO */
     let audioCtx = null, musicTimer = null, currentTrack = null, isDucked = false;
@@ -606,7 +691,10 @@
       }, track === "lobby" ? 780 : 480);
     }
     function stopMusic() { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } currentTrack = null; }
-    function playCoinSfx() { ensureAudio(); playNote(880, 0.14, 0.05, "sine"); setTimeout(() => playNote(1318.5, 0.28, 0.05, "sine"), 95); }
+    function playWinFanfare() {
+      ensureAudio();
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => setTimeout(() => playNote(f, 0.22, 0.055, "triangle"), idx * 75));
+    }
 
     const $ = (id) => document.getElementById(id);
     const isOnline = () => navigator.onLine;
@@ -644,10 +732,8 @@
       document.body.classList.toggle("mode-child", isChild);
 
       const giftBanner = $("activeGiftBanner");
-      if (state.activeGift) {
-        giftBanner.classList.add("show");
-        $("activeGiftLabel").textContent = `🎁 Cadeau activé : ${state.activeGift}`;
-      } else giftBanner.classList.remove("show");
+      if (state.activeGift) { giftBanner.classList.add("show"); $("activeGiftLabel").textContent = `🎁 Cadeau activé : ${state.activeGift}`; }
+      else giftBanner.classList.remove("show");
 
       $("cnt5050").textContent = state.lifelines.fifty;
       $("cntHint").textContent = state.lifelines.hint;
@@ -667,7 +753,10 @@
 
     function renderMap() {
       const start = Math.max(1, state.currentLevel - 1);
-      const levels = Array.from({ length: 6 }, (_, i) => getLevelPack(start + i));
+      const levels = Array.from({ length: 6 }, (_, i) => {
+        const lvl = start + i;
+        return { id: lvl, title: `Étape ${lvl}`, diff: getDifficultyMeta(lvl) };
+      });
       $("nodesList").innerHTML = levels.map(stage => {
         const isDone = stage.id < state.currentLevel;
         const isActive = stage.id === state.currentLevel;
@@ -678,11 +767,11 @@
             <div class="node-pin ${cls}" onclick="enterLevel(${stage.id})">${icon}</div>
             <div class="node-details" style="opacity:${isActive || isDone ? 1 : 0.6}">
               <div class="node-top">
-                <span class="node-tag">${stage.cat} • Niv ${stage.id}</span>
+                <span class="node-tag">MIX THÈMES • NIV ${stage.id}</span>
                 <span class="diff-badge ${stage.diff.cls}">${stage.diff.label}</span>
               </div>
-              <h4 class="node-title">${stage.icon} ${stage.title}</h4>
-              <p class="node-desc">5 questions • Moyenne ≥ 2.5/5 • +10 🪙</p>
+              <h4 class="node-title">🎲 ${stage.title}</h4>
+              <p class="node-desc">5 questions mélangées • Moyenne ≥ 2.5/5</p>
             </div>
           </div>`;
       }).join("");
@@ -703,7 +792,7 @@
 
     window.claimDaily = (id, reward) => {
       if (state.claimedDaily[id]) return;
-      state.claimedDaily[id] = true; state.coins += reward; saveState(); updateUI(); renderDaily(); playCoinSfx();
+      state.claimedDaily[id] = true; state.coins += reward; saveState(); updateUI(); renderDaily(); playWinFanfare(); launchFireworks();
       window.bomiToast(`🎯 Défi validé ! +${reward} pièces`);
     };
 
@@ -734,7 +823,6 @@
     window.switchScreen = (id) => {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       $(id).classList.add("active");
-      document.body.classList.toggle("in-quiz", id === "screenQuiz");
       document.querySelectorAll(".dock-btn[data-screen]").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
       document.querySelectorAll(".sub-tab[data-screen]").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
       if (id === "screenQuiz") startTrack("gameplay"); else startTrack("lobby");
@@ -751,7 +839,7 @@
       const qObj = session.qs[session.idx];
       const total = session.qs.length;
       const badge = session.mode === "level"
-        ? `${session.cat} • NIV ${session.level} • Q ${session.idx + 1}/${total}`
+        ? `${qObj.icon} ${qObj.cat} • NIV ${session.level} • Q ${session.idx + 1}/${total}`
         : `⚔️ ${session.opponent} • Q ${session.idx + 1}/${total}`;
 
       $("levelBadgeTag").textContent = badge;
@@ -778,36 +866,35 @@
 
     window.enterLevel = (levelNum) => {
       if (levelNum > state.currentLevel) return window.bomiToast("🔒 Niveau verrouillé : réussis d'abord le niveau en cours.");
-      const pack = getLevelPack(levelNum);
-      session = { mode: "level", level: levelNum, cat: pack.cat, qs: pack.qs, idx: 0, score: 0, timeSec: pack.time };
+      const meta = getDifficultyMeta(levelNum);
+      const qs = buildMixedQuestions(meta.tier, 5);
+      session = { mode: "level", level: levelNum, qs, idx: 0, score: 0, timeSec: meta.time };
       switchScreen("screenQuiz");
       renderQuizQuestion();
     };
 
     window.startDuel = (duelId) => {
       const duel = DUELS.find(d => d.id === duelId);
-      session = { mode: "duel", duel, opponent: duel.opponent, qs: duel.qs, idx: 0, score: 0, timeSec: 15 };
+      const qs = buildMixedQuestions(3, 3);
+      session = { mode: "duel", duel, opponent: duel.opponent, qs, idx: 0, score: 0, timeSec: 15 };
       switchScreen("screenQuiz");
       renderQuizQuestion();
     };
 
-    /* 3 BONUS */
     window.useFiftyFifty = () => {
       if (answeredThisQ || state.lifelines.fifty <= 0) return;
       state.lifelines.fifty -= 1;
       const ans = session.qs[session.idx].ans;
       const btns = Array.from($("choicesBox").querySelectorAll(".choice-btn"));
-      const wrongBtns = btns.filter((_, i) => i !== ans);
-      wrongBtns.slice(0, 2).forEach(b => b.classList.add("hidden-opt"));
+      btns.filter((_, i) => i !== ans).slice(0, 2).forEach(b => b.classList.add("hidden-opt"));
       saveState(); updateUI();
-      window.bomiToast("✂️ 50/50 activé !");
     };
 
     window.useHint = () => {
       if (answeredThisQ || state.lifelines.hint <= 0) return;
       state.lifelines.hint -= 1;
       const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
-      $("hintBox").textContent = `💡 Indice : la réponse commence par « ${ansText[0]} » (${ansText.length} caractères).`;
+      $("hintBox").textContent = `💡 Indice : commence par « ${ansText[0]} » (${ansText.length} lettres).`;
       $("hintBox").style.display = "block";
       saveState(); updateUI();
     };
@@ -816,7 +903,7 @@
       if (answeredThisQ || state.lifelines.friend <= 0) return;
       state.lifelines.friend -= 1;
       const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
-      $("hintBox").textContent = `📞 Appel ami : « Je pense que c'est ${ansText} ! »`;
+      $("hintBox").textContent = `📞 Appel ami : « Je vote pour ${ansText} ! »`;
       $("hintBox").style.display = "block";
       saveState(); updateUI();
     };
@@ -832,27 +919,34 @@
       btns.forEach(b => b.disabled = true);
       const ok = selected === qObj.ans;
 
-      if (ok) { btns[selected].classList.add("correct"); session.score += 1; }
-      else { if (selected >= 0) btns[selected].classList.add("wrong"); btns[qObj.ans].classList.add("correct"); }
+      if (ok) {
+        btns[selected].classList.add("correct");
+        session.score += 1;
+        launchFireworks();
+        playWinFanfare();
+        window.bomiToast("🎆 Bravo ! Bonne réponse !");
+      } else {
+        if (selected >= 0) btns[selected].classList.add("wrong");
+        btns[qObj.ans].classList.add("correct");
+        window.bomiToast(selected === -1 ? "⏱️ Temps écoulé !" : "❌ Raté !");
+      }
 
       $("explanationBox").textContent = "💡 " + qObj.exp;
       $("explanationBox").style.display = "block";
 
       const isLast = session.idx >= session.qs.length - 1;
       if (!isLast) {
-        $("nextStepBtn").textContent = "Question suivante →";
+        $("nextStepBtn").textContent = "Suivant →";
         $("nextStepBtn").onclick = () => { session.idx += 1; renderQuizQuestion(); };
       } else if (session.mode === "level") {
         const note = session.score;
-        const passed = note >= 2.5; // moyenne sur 5
+        const passed = note >= 2.5;
         $("nextStepBtn").textContent = passed ? `Note ${note}/5 — Retour à la route` : `Note ${note}/5 — Recommencer le niveau`;
         $("nextStepBtn").onclick = () => {
           if (passed) {
             if (session.level === state.currentLevel) {
-              state.currentLevel += 1;
-              state.levelsWonToday += 1;
-              state.coins += 10;
-              saveState(); updateUI(); playCoinSfx();
+              state.currentLevel += 1; state.levelsWonToday += 1; state.coins += 10;
+              saveState(); updateUI(); launchFireworks();
               window.bomiToast(`🎉 Note ${note}/5 ! Niveau ${session.level} validé (+10 pièces)`);
             }
             switchScreen("screenMap");
@@ -866,7 +960,7 @@
         $("nextStepBtn").onclick = () => {
           if (session.score >= session.duel.targetScore) {
             state.coins += session.duel.reward; state.duelsWonToday += 1; state.duelsCompleted[session.duel.id] = true;
-            saveState(); updateUI(); playCoinSfx();
+            saveState(); updateUI(); launchFireworks();
             window.bomiToast(`🏆 Duel gagné (${session.score}/3) ! +${session.duel.reward} pièces`);
           } else window.bomiToast(`Duel perdu (${session.score}/3).`);
           switchScreen("screenDuel");
@@ -875,16 +969,11 @@
       $("nextStepBtn").style.display = "block";
     };
 
-    /* CADEAUX ACTIVÉS EN DIRECT */
     window.redeemGift = (cost, label) => {
       if (state.coins < cost) return window.bomiToast(`Il te faut ${cost} pièces (tu as ${state.coins}).`);
-      state.coins -= cost;
-      state.gifts.push(label);
-      state.activeGift = label;
-      state.lifelines.fifty += 2;
-      state.lifelines.hint += 2;
-      state.lifelines.friend += 2;
-      saveState(); updateUI(); playCoinSfx();
+      state.coins -= cost; state.gifts.push(label); state.activeGift = label;
+      state.lifelines.fifty += 2; state.lifelines.hint += 2; state.lifelines.friend += 2;
+      saveState(); updateUI(); playWinFanfare(); launchFireworks();
       window.bomiToast(`🎁 ${label} activé en direct !`);
     };
 
@@ -899,7 +988,7 @@
       return true;
     }
 
-    window.submitMoovDeposit = (amount, priceLabel) => { if (validateMoovInput(priceLabel)) { state.coins += amount; saveState(); updateUI(); playCoinSfx(); } };
+    window.submitMoovDeposit = (amount, priceLabel) => { if (validateMoovInput(priceLabel)) { state.coins += amount; saveState(); updateUI(); playWinFanfare(); } };
     window.submitMoovPremium = (priceLabel) => { if (validateMoovInput(priceLabel)) { state.isPremium = true; saveState(); updateUI(); window.bomiToast("👑 Premium Famille activé !"); } };
 
     $("notifBtn").onclick = async () => {
@@ -927,13 +1016,13 @@
 
     $("closeAdBtn").onclick = () => {
       $("adModal").classList.remove("open"); isDucked = false;
-      state.coins += 10; state.adClaimsToday++; saveState(); updateUI(); playCoinSfx();
+      state.coins += 10; state.adClaimsToday++; saveState(); updateUI(); playWinFanfare();
       window.bomiToast("+10 pièces ajoutées !");
     };
 
     $("audioToggleBtn").onclick = () => {
       state.audioEnabled = !state.audioEnabled; saveState(); updateUI();
-      if (state.audioEnabled) startTrack(document.body.classList.contains("in-quiz") ? "gameplay" : "lobby"); else stopMusic();
+      if (state.audioEnabled) startTrack($("screenQuiz").classList.contains("active") ? "gameplay" : "lobby"); else stopMusic();
     };
 
     $("modeToggleBtn").onclick = () => {
