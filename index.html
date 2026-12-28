@@ -9,13 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Google AdSense (actif uniquement EN LIGNE et hors Mode Enfant / Premium) -->
+  <!-- Google AdSense (actif uniquement EN LIGNE, hors Mode Enfant / Premium / Quiz) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1825177645700241" crossorigin="anonymous"></script>
 
   <style>
     :root {
-      --bg-sky: #07162c;
-      --bg-land: #0d2a3a;
       --node-locked: #334155;
       --node-active: #eab308;
       --node-done: #22c55e;
@@ -26,26 +24,14 @@
       --gold-dark: #92400e;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
-      --radius: 22px;
+      --radius: 20px;
       --border: rgba(255, 255, 255, 0.16);
     }
 
-    body.mode-child {
-      --bg-sky: #0c2b4d;
-      --bg-land: #135266;
-      --accent: #facc15;
-    }
+    body.mode-child { --accent: #facc15; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    h1, h2, h3, h4, .brand, .splash-title, .node-title, .q-text {
-      font-family: "Poppins", "Plus Jakarta Sans", sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1, h2, h3, h4, .brand, .splash-title, .node-title, .q-text { font-family: "Poppins", "Plus Jakarta Sans", sans-serif; }
 
     body {
       background: linear-gradient(180deg, #091d3a 0%, #103252 48%, #0d2e2a 100%);
@@ -54,327 +40,230 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 112px;
+      padding-bottom: 108px;
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       SPLASH VIVANT EN BOUCLE (GOUTTE + ONDES + VAGUES)
-       ============================================================ */
+    /* Mode Quiz plein écran : on masque tout ce qui gêne */
+    body.in-quiz { padding-bottom: 24px; }
+    body.in-quiz .account-bar,
+    body.in-quiz .net-bar,
+    body.in-quiz .sub-tabs,
+    body.in-quiz .reward-pill,
+    body.in-quiz .bottom-dock,
+    body.in-quiz .ads-box { display: none !important; }
+
+    /* SPLASH VIVANT EN BOUCLE */
     .splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
+      position: fixed; inset: 0; z-index: 200;
       background: linear-gradient(180deg, #06182f 0%, #0d3b66 52%, #0a2540 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-
     .splash-drop {
-      width: 76px;
-      height: 76px;
-      border-radius: 50% 50% 50% 10%;
-      transform: rotate(-45deg);
+      width: 72px; height: 72px; border-radius: 50% 50% 50% 10%; transform: rotate(-45deg);
       background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 48%, #0369a1 100%);
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.7);
-      display: grid;
-      place-items: center;
-      animation: dropFloat 3.6s ease-in-out infinite;
-      z-index: 4;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.7);
+      display: grid; place-items: center; animation: dropFloat 3.6s ease-in-out infinite; z-index: 4;
     }
-    .splash-drop span { transform: rotate(45deg); font-size: 2rem; font-weight: 900; color: #fff; }
-
-    @keyframes dropFloat {
-      0%, 100% { transform: translateY(-10px) rotate(-45deg) scale(1); }
-      50% { transform: translateY(10px) rotate(-45deg) scale(1.04, 0.96); }
-    }
-
-    .ripple {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid rgba(186, 230, 253, 0.65);
-      transform: translate(-50%, -50%) scale(0.5);
-      animation: rippleLoop 3.6s ease-out infinite;
-      z-index: 2;
-    }
+    .splash-drop span { transform: rotate(45deg); font-size: 1.9rem; font-weight: 900; color: #fff; }
+    @keyframes dropFloat { 0%, 100% { transform: translateY(-10px) rotate(-45deg); } 50% { transform: translateY(10px) rotate(-45deg); } }
+    .ripple { position: absolute; top: 52%; left: 50%; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(186,230,253,0.65); transform: translate(-50%,-50%) scale(0.5); animation: rippleLoop 3.6s ease-out infinite; z-index: 2; }
     .ripple.r2 { animation-delay: 1.8s; }
-
-    @keyframes rippleLoop {
-      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.85; }
-      100% { transform: translate(-50%, -50%) scale(5.8); opacity: 0; }
-    }
-
-    .splash-title { margin-top: 46px; font-size: 2.15rem; font-weight: 900; letter-spacing: 0.6px; z-index: 5; }
-    .splash-sub { margin-top: 6px; font-size: 0.9rem; color: #bae6fd; z-index: 5; }
-    .splash-timer { margin-top: 10px; font-size: 0.75rem; color: rgba(224,242,254,0.75); z-index: 5; }
-
-    .splash-skip {
-      margin-top: 24px;
-      z-index: 6;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #451a03;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
-    }
-
-    .waves-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 170px; overflow: hidden; z-index: 1; }
-    .wave {
-      position: absolute; bottom: 0; left: -50%; width: 200%; height: 120px;
-      border-radius: 44% 46% 0 0; opacity: 0.45; animation: waveDrift 9s linear infinite;
-    }
+    @keyframes rippleLoop { 0% { transform: translate(-50%,-50%) scale(0.6); opacity: 0.85; } 100% { transform: translate(-50%,-50%) scale(5.8); opacity: 0; } }
+    .splash-title { margin-top: 44px; font-size: 1.85rem; font-weight: 900; z-index: 5; }
+    .splash-sub { margin-top: 6px; font-size: 0.88rem; color: #bae6fd; z-index: 5; }
+    .splash-timer { margin-top: 8px; font-size: 0.74rem; color: rgba(224,242,254,0.75); z-index: 5; }
+    .splash-skip { margin-top: 22px; z-index: 6; background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; border: none; padding: 11px 24px; border-radius: 999px; font-size: 0.9rem; font-weight: 900; cursor: pointer; }
+    .waves-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 165px; overflow: hidden; z-index: 1; }
+    .wave { position: absolute; bottom: 0; left: -50%; width: 200%; height: 115px; border-radius: 44% 46% 0 0; opacity: 0.45; animation: waveDrift 9s linear infinite; }
     .wave.w1 { background: linear-gradient(180deg, #0284c7, #0369a1); }
     .wave.w2 { background: linear-gradient(180deg, #38bdf8, #0284c7); bottom: -18px; opacity: 0.28; animation-duration: 13s; animation-direction: reverse; }
     @keyframes waveDrift { 0% { transform: translateX(0); } 100% { transform: translateX(25%); } }
 
-    /* ============================================================
-       SHELL & EN-TÊTE BIEN AÉRÉ
-       ============================================================ */
-    .app-shell { width: 100%; max-width: 440px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .app-shell { width: 100%; max-width: 440px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 
+    /* HEADER DISCRET & AÉRÉ */
     .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(14px);
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      position: sticky;
-      top: 10px;
-      z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      padding: 9px 12px; border-radius: var(--radius); border: 1px solid var(--border);
+      position: sticky; top: 10px; z-index: 40;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; white-space: nowrap; cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; white-space: nowrap; cursor: pointer; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 50% 50% 50% 12%; transform: rotate(-45deg);
+      width: 28px; height: 28px; border-radius: 50% 50% 50% 12%; transform: rotate(-45deg);
       background: linear-gradient(135deg, #fde047, #d97706); display: grid; place-items: center; color: #451a03; font-weight: 900; flex-shrink: 0;
     }
-    .brand-icon span { transform: rotate(45deg); font-size: 0.92rem; }
-
-    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-icon span { transform: rotate(45deg); font-size: 0.78rem; }
+    .header-controls { display: flex; align-items: center; gap: 6px; }
 
     .coin-pill {
-      display: flex; align-items: center; gap: 7px; background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(234,179,8,0.5); padding: 5px 12px 5px 6px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; color: #fef08a;
+      display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(234,179,8,0.5); padding: 4px 10px 4px 5px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; color: #fef08a;
     }
     .coin-3d {
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 22px; height: 22px; border-radius: 50%;
       background: radial-gradient(circle at 30% 28%, var(--gold-light) 0%, #fde047 26%, var(--gold-mid) 65%, var(--gold-dark) 100%);
-      border: 2px solid #fbbf24; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: #713f12;
-      position: relative; overflow: hidden;
+      border: 2px solid #fbbf24; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #713f12;
     }
-    .coin-3d::after {
-      content: ""; position: absolute; top: -50%; left: -60%; width: 50%; height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
-      transform: rotate(25deg); animation: coinShine 3.6s infinite;
-    }
-    @keyframes coinShine { 0%, 62% { left: -60%; } 100% { left: 140%; } }
-
     .icon-btn {
-      width: 36px; height: 36px; display: grid; place-items: center;
+      width: 34px; height: 34px; display: grid; place-items: center;
       background: rgba(255,255,255,0.09); border: 1px solid var(--border);
-      color: var(--text-main); border-radius: 11px; cursor: pointer; font-size: 0.92rem;
+      color: var(--text-main); border-radius: 10px; cursor: pointer; font-size: 0.86rem;
     }
+
+    .active-gift-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(234,179,8,0.18));
+      border: 1px solid rgba(34,197,94,0.55); color: #dcfce7;
+      padding: 8px 12px; border-radius: 14px; font-size: 0.78rem; font-weight: 800;
+    }
+    .active-gift-banner.show { display: flex; }
 
     .account-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border); border-radius: 18px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px;
     }
     .account-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .account-avatar {
-      width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #0284c7);
-      display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0;
-    }
+    .account-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#38bdf8,#0284c7); display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
     .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .account-name { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .account-sub { font-size: 0.72rem; color: var(--text-muted); }
-    .btn-google { background: #fff; color: #0f172a; border: none; border-radius: 999px; padding: 8px 13px; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .account-name { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .account-sub { font-size: 0.7rem; color: var(--text-muted); }
+    .btn-google { background: #fff; color: #0f172a; border: none; border-radius: 999px; padding: 7px 12px; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
 
     .net-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700;
-      padding: 8px 14px; border-radius: 14px; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700;
+      padding: 7px 12px; border-radius: 13px; background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac;
     }
-    .net-bar.offline { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .net-bar.offline { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
 
     .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .sub-tab {
-      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 10px 8px; border-radius: 14px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-    }
-    .sub-tab.active { color: #fff; border-color: var(--accent); background: rgba(56, 189, 248, 0.2); }
+    .sub-tab { background: rgba(15,23,42,0.78); border: 1px solid var(--border); color: var(--text-muted); padding: 9px 6px; border-radius: 13px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .sub-tab.active { color: #fff; border-color: var(--accent); background: rgba(56,189,248,0.2); }
 
     .reward-pill {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.42); border-radius: var(--radius); padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(251,191,36,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(251,191,36,0.42); border-radius: var(--radius); padding: 11px 14px;
     }
     .reward-pill.hidden { display: none; }
 
-    .btn-gold { background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; border: none; border-radius: 12px; padding: 9px 13px; font-weight: 800; cursor: pointer; white-space: nowrap; font-size: 0.82rem; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #0284c7); color: #041221; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
+    .btn-gold { background: linear-gradient(135deg,#fde047,#f59e0b); color: #451a03; border: none; border-radius: 12px; padding: 8px 12px; font-weight: 800; cursor: pointer; white-space: nowrap; font-size: 0.8rem; }
+    .btn-primary { background: linear-gradient(135deg,var(--accent),#0284c7); color: #041221; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 800; cursor: pointer; font-size: 0.82rem; }
 
-    .screen { display: none; flex-direction: column; gap: 14px; }
+    .screen { display: none; flex-direction: column; gap: 12px; }
     .screen.active { display: flex; }
 
-    /* ============================================================
-       PAYSAGE NATUREL SVG + ROUTE SINUEUSE INFINIE
-       ============================================================ */
+    /* ROUTE + PAYSAGE SVG */
     .map-wrapper {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow: hidden;
+      position: relative; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 14px 24px;
+      display: flex; flex-direction: column; align-items: center; overflow: hidden;
       background: linear-gradient(180deg, #1b4f72 0%, #2471a3 35%, #2e7d32 75%, #1b5e20 100%);
     }
-
-    .landscape-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.55;
-      pointer-events: none;
-      z-index: 0;
-    }
-
+    .landscape-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; pointer-events: none; z-index: 0; }
     .map-header {
-      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 18px; z-index: 5;
-      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
-      padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14);
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; z-index: 5;
+      background: rgba(15,23,42,0.75); backdrop-filter: blur(8px); padding: 10px 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.14);
     }
-
-    .path-map { position: relative; width: 100%; display: flex; flex-direction: column; gap: 28px; z-index: 2; }
-    .level-node-row { display: flex; align-items: center; gap: 14px; }
+    .path-map { position: relative; width: 100%; display: flex; flex-direction: column; gap: 24px; z-index: 2; }
+    .level-node-row { display: flex; align-items: center; gap: 12px; }
     .level-node-row:nth-child(even) { flex-direction: row-reverse; text-align: right; }
 
     .node-pin {
-      width: 56px; height: 56px; border-radius: 50%; background: var(--node-locked); border: 4px solid #fff;
-      display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; cursor: pointer; flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      width: 54px; height: 54px; border-radius: 50%; background: var(--node-locked); border: 4px solid #fff;
+      display: grid; place-items: center; font-weight: 900; font-size: 1rem; cursor: pointer; flex-shrink: 0;
     }
     .node-pin.unlocked { background: #2563eb; border-color: #bfdbfe; color: #fff; }
-    .node-pin.active { background: var(--node-active); border-color: #fff; color: #713f12; box-shadow: 0 0 22px rgba(234,179,8,0.8); }
+    .node-pin.active { background: var(--node-active); border-color: #fff; color: #713f12; box-shadow: 0 0 20px rgba(234,179,8,0.75); }
     .node-pin.done { background: var(--node-done); border-color: #dcfce7; color: #fff; }
     .node-pin.locked { opacity: 0.55; cursor: not-allowed; }
 
-    .node-details {
-      flex: 1; background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px);
-      padding: 11px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16);
-    }
-    .node-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
-    .node-tag { font-size: 0.66rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-    .node-title { font-size: 0.94rem; font-weight: 700; }
-    .node-desc { font-size: 0.74rem; color: var(--text-muted); }
+    .node-details { flex: 1; background: rgba(15,23,42,0.85); backdrop-filter: blur(8px); padding: 10px 13px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.16); }
+    .node-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .node-tag { font-size: 0.65rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+    .node-title { font-size: 0.92rem; font-weight: 700; }
+    .node-desc { font-size: 0.72rem; color: var(--text-muted); }
 
-    .diff-badge { font-size: 0.64rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .diff-badge { font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
     .diff-easy { background: rgba(34,197,94,0.22); color: #86efac; }
     .diff-med { background: rgba(234,179,8,0.22); color: #fde047; }
     .diff-hard { background: rgba(249,115,22,0.24); color: #fdba74; }
     .diff-expert { background: rgba(239,68,68,0.25); color: #fca5a5; }
 
-    .card {
-      background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px;
-    }
+    .card { background: rgba(15,23,42,0.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 11px; }
     .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .timer-pill { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45); color: #fde047; font-weight: 900; font-size: 0.86rem; padding: 5px 11px; border-radius: 999px; }
+    .timer-pill { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45); color: #fde047; font-weight: 900; font-size: 0.84rem; padding: 5px 10px; border-radius: 999px; }
     .timer-pill.danger { background: rgba(239,68,68,0.22); border-color: var(--danger); color: #fca5a5; }
     .timer-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #eab308, #ef4444); transition: width 0.9s linear; }
+    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg,#22c55e,#eab308,#ef4444); transition: width 0.9s linear; }
     .q-badge { background: rgba(56,189,248,0.15); color: var(--accent); font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .q-text { font-size: 1.06rem; font-weight: 700; line-height: 1.45; }
-    .choices { display: flex; flex-direction: column; gap: 9px; }
-    .choice-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 13px 14px; border-radius: 13px; cursor: pointer; font-size: 0.92rem; }
+    .q-text { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+
+    /* 3 BONUS DANS LE JEU */
+    .lifelines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .life-btn {
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.4); color: #e0f2fe;
+      border-radius: 12px; padding: 8px 6px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .life-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .hint-box { display: none; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); color: #fef08a; border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; }
+
+    .choices { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 12px 14px; border-radius: 13px; cursor: pointer; font-size: 0.92rem; }
+    .choice-btn.hidden-opt { opacity: 0.2; pointer-events: none; text-decoration: line-through; }
     .choice-btn.correct { background: rgba(34,197,94,0.25); border-color: #22c55e; color: #bbf7d0; font-weight: 700; }
     .choice-btn.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; color: #fca5a5; }
-    .explanation { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 11px 13px; border-radius: 0 12px 12px 0; font-size: 0.84rem; display: none; }
-    .btn-next { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 13px; border-radius: 13px; font-weight: 800; cursor: pointer; display: none; }
+    .explanation { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 12px 12px 0; font-size: 0.83rem; display: none; }
+    .btn-next { background: linear-gradient(135deg,#10b981,#059669); color: #fff; border: none; padding: 12px; border-radius: 13px; font-weight: 800; cursor: pointer; display: none; }
 
     .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .list-item h4 { font-size: 0.9rem; }
     .list-item p { font-size: 0.74rem; color: var(--text-muted); }
 
-    /* ADSENSE DISCRET */
-    .ads-box.compact {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 6px 10px;
-      text-align: center;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      max-height: 76px;
-      overflow: hidden;
-    }
+    .ads-box.compact { background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 6px 10px; text-align: center; max-height: 72px; overflow: hidden; }
     .ads-box.hidden { display: none; }
 
-    .moov-box { background: rgba(2, 132, 199, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 14px; padding: 12px; font-size: 0.78rem; line-height: 1.45; }
+    .moov-box { background: rgba(2,132,199,0.14); border: 1px solid rgba(56,189,248,0.4); border-radius: 14px; padding: 11px; font-size: 0.78rem; line-height: 1.45; }
     .input-field { width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border); color: var(--text-main); border-radius: 11px; padding: 9px 11px; font-size: 0.84rem; }
 
     .bottom-dock {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 24px); max-width: 416px;
       display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: 8px;
-      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 22px; padding: 8px 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); z-index: 50;
+      background: rgba(15,23,42,0.95); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px; padding: 8px 10px; z-index: 50;
     }
     .dock-btn { background: transparent; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 6px; border-radius: 14px; cursor: pointer; font-weight: 700; font-size: 0.74rem; }
-    .dock-btn .ico { font-size: 1.22rem; line-height: 1; }
     .dock-btn.active { color: var(--accent); background: rgba(56,189,248,0.14); }
-    .dock-play {
-      background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; border: none; border-radius: 16px;
-      padding: 12px 10px; font-weight: 900; font-size: 0.84rem; display: flex; align-items: center; justify-content: center; gap: 6px;
-      cursor: pointer; transform: translateY(-6px); box-shadow: 0 6px 18px rgba(245,158,11,0.45);
-    }
+    .dock-play { background: linear-gradient(135deg,#fde047,#f59e0b); color: #451a03; border: none; border-radius: 16px; padding: 12px 10px; font-weight: 900; font-size: 0.84rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transform: translateY(-6px); }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
     .modal-backdrop.open { display: flex; }
     .modal { width: 100%; max-width: 360px; background: #0f172a; border: 1px solid var(--border); border-radius: 20px; padding: 20px; text-align: center; }
-    .video-sim { height: 130px; border-radius: 14px; background: linear-gradient(135deg, #0b1120, #1e293b); border: 1px solid var(--accent); display: grid; place-items: center; margin: 14px 0; font-weight: 700; }
+    .video-sim { height: 120px; border-radius: 14px; background: linear-gradient(135deg,#0b1120,#1e293b); border: 1px solid var(--accent); display: grid; place-items: center; margin: 14px 0; font-weight: 700; }
     .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--accent); color: var(--text-main); padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: none; z-index: 120; white-space: nowrap; }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- SPLASH ANIMÉ EN BOUCLE (30 min+ sans coupure) -->
+  <!-- SPLASH -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-drop"><span>B</span></div>
     <div class="ripple"></div>
     <div class="ripple r2"></div>
     <div class="splash-title">BOMI QUIZ</div>
-    <div class="splash-sub">L'Odyssée Infinie • Gabon & Monde</div>
+    <div class="splash-sub">5 questions / niveau • Moyenne 2.5/5 requise</div>
     <div class="splash-timer" id="splashElapsed">Ambiance active • 00:00</div>
     <button class="splash-skip" id="skipSplashBtn">Entrer sur la route →</button>
     <div class="waves-bg"><div class="wave w1"></div><div class="wave w2"></div></div>
   </div>
 
   <div class="app-shell">
-    <!-- HEADER AÉRÉ -->
     <header class="header">
-      <div class="brand" id="replaySplashBtn" title="Ouvrir l'animation de goutte">
+      <div class="brand" id="replaySplashBtn">
         <div class="brand-icon"><span>B</span></div>
         <span>Bomi Quiz</span>
       </div>
@@ -385,6 +274,12 @@
         <button class="icon-btn" id="modeToggleBtn" title="Adulte / Enfant">👤</button>
       </div>
     </header>
+
+    <!-- CADEAU ACTIVÉ EN DIRECT -->
+    <div class="active-gift-banner" id="activeGiftBanner">
+      <span id="activeGiftLabel">🎁 Cadeau activé</span>
+      <span>ACTIF</span>
+    </div>
 
     <div class="account-bar">
       <div class="account-info">
@@ -416,7 +311,7 @@
       <button class="btn-gold" id="watchAdBtn">+10 Pièces</button>
     </section>
 
-    <!-- ROUTE INFINIE AVEC PAYSAGE SVG -->
+    <!-- ROUTE INFINIE -->
     <main class="screen active" id="screenMap">
       <div class="map-wrapper">
         <svg class="landscape-svg" viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true">
@@ -431,41 +326,47 @@
 
         <div class="map-header">
           <div>
-            <h2 style="font-size:1.06rem;">Route Infinie du Savoir</h2>
-            <p style="font-size:0.72rem;color:var(--text-muted);">Valide une étape, reviens ici, puis lance la suivante</p>
+            <h2 style="font-size:1.02rem;">Route Infinie du Savoir</h2>
+            <p style="font-size:0.7rem;color:var(--text-muted);">5 questions / niveau • Moyenne ≥ 2.5/5 pour passer</p>
           </div>
           <span style="font-size:0.74rem;background:rgba(56,189,248,0.2);color:#e0f2fe;padding:5px 10px;border-radius:999px;font-weight:800;" id="progressText">Niv. 1 ∞</span>
         </div>
-
         <div class="path-map" id="nodesList"></div>
       </div>
 
-      <!-- AdSense discret & compact -->
       <div class="ads-box compact" id="adsenseContainer">
         <ins class="adsbygoogle" style="display:block;height:52px" data-ad-client="ca-pub-1825177645700241" data-ad-slot="1234567890" data-ad-format="horizontal"></ins>
       </div>
     </main>
 
-    <!-- QUIZ -->
+    <!-- QUIZ ÉPURÉ (5 QUESTIONS / NIVEAU + 3 BONUS) -->
     <section class="screen" id="screenQuiz">
       <div class="card">
         <div class="quiz-top">
-          <button class="icon-btn" style="width:auto;padding:0 12px;" onclick="quitQuiz()">← Route</button>
-          <span class="q-badge" id="levelBadgeTag">NIVEAU 1</span>
+          <button class="icon-btn" style="width:auto;padding:0 11px;" onclick="quitQuiz()">← Route</button>
+          <span class="q-badge" id="levelBadgeTag">NIVEAU 1 • Q 1/5</span>
           <div class="timer-pill" id="timerPill">⏱️ <span id="timerSec">20</span>s</div>
         </div>
         <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+
+        <div class="lifelines" id="lifelinesBar">
+          <button class="life-btn" id="btn5050" onclick="useFiftyFifty()">✂️ 50/50 (<span id="cnt5050">1</span>)</button>
+          <button class="life-btn" id="btnHint" onclick="useHint()">💡 Indice (<span id="cntHint">1</span>)</button>
+          <button class="life-btn" id="btnFriend" onclick="useFriend()">📞 Ami (<span id="cntFriend">1</span>)</button>
+        </div>
+        <div class="hint-box" id="hintBox"></div>
+
         <h3 class="q-text" id="questionBox">Chargement...</h3>
         <div class="choices" id="choicesBox"></div>
         <div class="explanation" id="explanationBox"></div>
-        <button class="btn-next" id="nextStepBtn">Retour à la route →</button>
+        <button class="btn-next" id="nextStepBtn">Question suivante →</button>
       </div>
     </section>
 
     <!-- DÉFIS -->
     <section class="screen" id="screenDaily">
       <div class="card">
-        <h2 style="font-size:1.08rem;">🎯 Défis Quotidiens</h2>
+        <h2 style="font-size:1.06rem;">🎯 Défis Quotidiens</h2>
         <div id="dailyList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     </section>
@@ -473,7 +374,7 @@
     <!-- DUELS -->
     <section class="screen" id="screenDuel">
       <div class="card">
-        <h2 style="font-size:1.08rem;">⚔️ Duels Asynchrones</h2>
+        <h2 style="font-size:1.06rem;">⚔️ Duels Asynchrones</h2>
         <div id="duelList" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     </section>
@@ -482,7 +383,7 @@
     <section class="screen" id="screenRank">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="font-size:1.08rem;">🌍 Classement International</h2>
+          <h2 style="font-size:1.06rem;">🌍 Classement International</h2>
           <span class="q-badge" id="rankMyLevel">Niv. 1</span>
         </div>
         <div id="leaderboardList" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -492,37 +393,36 @@
     <!-- BOUTIQUE MOOV MONEY & CADEAUX -->
     <section class="screen" id="screenShop">
       <div class="card">
-        <h2 style="font-size:1.06rem;">🎁 Cadeaux & Avantages (500 pièces)</h2>
-        <p style="font-size:0.75rem;color:var(--text-muted);" id="giftsInventory">Cadeaux débloqués : 0</p>
+        <h2 style="font-size:1.04rem;">🎁 Cadeaux & Avantages (500 pièces)</h2>
+        <p style="font-size:0.74rem;color:var(--text-muted);" id="giftsInventory">Cadeaux débloqués : 0</p>
         <div class="list-item">
-          <div><h4>🎁 Coffre 3 Cadeaux Bomi</h4><p>Badge VIP + 2 Jokers + Thème Or • 500 pièces</p></div>
-          <button class="btn-gold" onclick="redeemGift(500, 'Coffre 3 Cadeaux Bomi')">Débloquer</button>
+          <div><h4>🎁 Coffre 3 Cadeaux Bomi</h4><p>Active +2 bonus de chaque + Badge VIP • 500 pièces</p></div>
+          <button class="btn-gold" onclick="redeemGift(500, 'Coffre 3 Cadeaux Bomi')">Activer</button>
         </div>
         <div class="list-item">
-          <div><h4>🛡️ Pack 2 Boucliers de Série</h4><p>Protège ta série en cas d'erreur • 500 pièces</p></div>
-          <button class="btn-gold" onclick="redeemGift(500, 'Pack 2 Boucliers')">Débloquer</button>
+          <div><h4>🛡️ Pack Bouclier & Indice Or</h4><p>Active Bouclier Série + 3 Indices • 500 pièces</p></div>
+          <button class="btn-gold" onclick="redeemGift(500, 'Pack Bouclier & Indice Or')">Activer</button>
         </div>
       </div>
 
       <div class="card">
-        <h2 style="font-size:1.06rem;">📱 Paiement Moov Money</h2>
+        <h2 style="font-size:1.04rem;">📱 Paiement Moov Money</h2>
         <div class="moov-box">
           Numéro marchand : <strong>065724456</strong> (Gabon)<br />
           Saisis ta référence SMS après dépôt. Validation finale recommandée côté serveur.
         </div>
         <input class="input-field" id="moovRefInput" placeholder="Référence SMS Moov Money (ex: MV-98421)" />
-        <div class="list-item"><div><h4>500 Pièces</h4><p>650 FCFA (0,99 €)</p></div><button class="btn-primary" onclick="submitMoovDeposit(500, '650 FCFA')">Déclarer</button></div>
-        <div class="list-item"><div><h4>1 200 Pièces</h4><p>1 300 FCFA (1,99 €)</p></div><button class="btn-primary" onclick="submitMoovDeposit(1200, '1 300 FCFA')">Déclarer</button></div>
+        <div class="list-item"><div><h4>500 Pièces</h4><p>650 FCFA</p></div><button class="btn-primary" onclick="submitMoovDeposit(500, '650 FCFA')">Déclarer</button></div>
+        <div class="list-item"><div><h4>1 200 Pièces</h4><p>1 300 FCFA</p></div><button class="btn-primary" onclick="submitMoovDeposit(1200, '1 300 FCFA')">Déclarer</button></div>
         <div class="list-item"><div><h4>👑 Bomi Premium Famille</h4><p>Sans pub • 3 250 FCFA / mois</p></div><button class="btn-primary" onclick="submitMoovPremium('3 250 FCFA')">Déclarer</button></div>
       </div>
     </section>
   </div>
 
-  <!-- DOCK INFÉRIEUR -->
   <nav class="bottom-dock">
-    <button class="dock-btn" data-screen="screenRank"><span class="ico">🌍</span><span>Classement</span></button>
+    <button class="dock-btn" data-screen="screenRank"><span>🌍</span><span>Classement</span></button>
     <button class="dock-play" id="continuePlayBtn"><span>▶</span><span>Continuer</span></button>
-    <button class="dock-btn" data-screen="screenShop"><span class="ico">🛍️</span><span>Boutique</span></button>
+    <button class="dock-btn" data-screen="screenShop"><span>🛍️</span><span>Boutique</span></button>
   </nav>
 
   <div class="modal-backdrop" id="adModal">
@@ -536,7 +436,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- FIREBASE (boomiquiz-8add2) -->
+  <!-- FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -599,16 +499,32 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "bomi_odyssey_v6";
+    const STORAGE_KEY = "bomi_odyssey_v7";
     const MOOV_NUMBER = "065724456";
     const todayKey = new Date().toISOString().slice(0, 10);
 
     const defaultState = {
-      coins: 0, currentLevel: 1, gifts: [], mode: "adult", isPremium: false,
-      audioEnabled: true, remindersEnabled: true, parentPin: "1234", adClaimsToday: 0,
-      dailyDate: todayKey, levelsWonToday: 0, duelsWonToday: 0, claimedDaily: {}, duelsCompleted: {}, pendingMoovRefs: []
+      coins: 0,
+      currentLevel: 1,
+      gifts: [],
+      activeGift: "",
+      lifelines: { fifty: 1, hint: 1, friend: 1 }, // 3 bonus minimum pour chaque nouveau joueur
+      mode: "adult",
+      isPremium: false,
+      audioEnabled: true,
+      remindersEnabled: true,
+      parentPin: "1234",
+      adClaimsToday: 0,
+      dailyDate: todayKey,
+      levelsWonToday: 0,
+      duelsWonToday: 0,
+      claimedDaily: {},
+      duelsCompleted: {},
+      pendingMoovRefs: []
     };
+
     const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    state.lifelines = Object.assign({ fifty: 1, hint: 1, friend: 1 }, state.lifelines || {});
     if (state.dailyDate !== todayKey) { state.dailyDate = todayKey; state.levelsWonToday = 0; state.duelsWonToday = 0; state.claimedDaily = {}; state.adClaimsToday = 0; }
 
     function saveState() {
@@ -625,40 +541,46 @@
       updateUI(); renderMap();
     };
 
-    const BASE_BANK = [
+    const BANK = [
       { diff: 1, cat: "GABON", icon: "🇬🇦", q: "Quelle est la capitale du Gabon ?", opts: ["Port-Gentil", "Libreville", "Franceville", "Oyem"], ans: 1, exp: "Libreville est la capitale du Gabon." },
       { diff: 1, cat: "GABON", icon: "🌊", q: "Quel est le fleuve le plus long du Gabon ?", opts: ["Le Komo", "La Nyanga", "L'Ogooué", "Le Ntem"], ans: 2, exp: "L'Ogooué mesure environ 1 200 km." },
       { diff: 1, cat: "AFRIQUE", icon: "🌍", q: "Combien de continents compte la Terre ?", opts: ["5", "6", "7", "8"], ans: 2, exp: "7 continents." },
       { diff: 1, cat: "SPORT", icon: "⚽", q: "Combien de joueurs par équipe au football ?", opts: ["9", "10", "11", "12"], ans: 2, exp: "11 joueurs." },
+      { diff: 1, cat: "NATURE", icon: "🌴", q: "Quel parc national gabonais est célèbre pour ses gorilles ?", opts: ["Loango", "Akanda", "Ivindo", "Pongara"], ans: 0, exp: "Loango est célèbre pour sa faune." },
       { diff: 2, cat: "GABON", icon: "🇬🇦", q: "Année d'inscription de la Lopé à l'UNESCO ?", opts: ["2002", "2007", "2012", "2017"], ans: 1, exp: "2007." },
       { diff: 2, cat: "AFRIQUE", icon: "👑", q: "Capitale de l'ancien Empire du Ghana ?", opts: ["Tombouctou", "Koumbi Saleh", "Djenné", "Gao"], ans: 1, exp: "Koumbi Saleh." },
       { diff: 2, cat: "MONDE", icon: "🗺️", q: "Océan de la Fosse des Mariannes ?", opts: ["Pacifique", "Atlantique", "Indien", "Arctique"], ans: 0, exp: "Océan Pacifique." },
       { diff: 2, cat: "ANIMÉS", icon: "🗡️", q: "Nom complet de L dans Death Note ?", opts: ["Nate River", "Mihael Keehl", "L Lawliet", "Light Yagami"], ans: 2, exp: "L Lawliet." },
+      { diff: 2, cat: "SCIENCES", icon: "⚡", q: "Symbole chimique de l'or ?", opts: ["Ag", "Au", "Fe", "Go"], ans: 1, exp: "Au (Aurum)." },
       { diff: 3, cat: "SPORT", icon: "🏆", q: "Record de buts en Coupe du Monde masculine ?", opts: ["Ronaldo", "Miroslav Klose", "Pelé", "Messi"], ans: 1, exp: "Miroslav Klose (16 buts)." },
       { diff: 3, cat: "MONDE", icon: "📜", q: "Traité de 1648 mettant fin à la guerre de Trente Ans ?", opts: ["Utrecht", "Westphalie", "Tordesillas", "Vienne"], ans: 1, exp: "Paix de Westphalie." }
     ];
 
     function getDifficultyMeta(level) {
-      if (level <= 4) return { label: "Facile", cls: "diff-easy", time: 22, tier: 1 };
-      if (level <= 10) return { label: "Moyen", cls: "diff-med", time: 18, tier: 2 };
-      if (level <= 20) return { label: "Difficile", cls: "diff-hard", time: 15, tier: 3 };
-      return { label: "Expert", cls: "diff-expert", time: Math.max(10, 14 - Math.floor((level - 20) / 10)), tier: 4 };
+      if (level <= 2) return { label: "Facile", cls: "diff-easy", time: 22, tier: 1 };
+      if (level <= 5) return { label: "Moyen", cls: "diff-med", time: 18, tier: 2 };
+      if (level <= 9) return { label: "Difficile", cls: "diff-hard", time: 15, tier: 3 };
+      return { label: "Expert", cls: "diff-expert", time: 12, tier: 3 };
     }
 
-    function getStageForLevel(level) {
+    function getLevelPack(level) {
       const meta = getDifficultyMeta(level);
-      const pool = BASE_BANK.filter(q => q.diff <= meta.tier);
-      const src = level <= BASE_BANK.length ? BASE_BANK[level - 1] : pool[(level * 5) % pool.length];
-      return { id: level, title: `Étape ${level}`, cat: src.cat, icon: src.icon, time: meta.time, diff: meta, q: src.q, opts: src.opts, ans: src.ans, exp: src.exp };
+      const pool = BANK.filter(q => q.diff <= meta.tier);
+      const qs = [];
+      for (let i = 0; i < 5; i++) {
+        qs.push(pool[(level * 3 + i) % pool.length]);
+      }
+      const head = qs[0];
+      return { id: level, title: `Étape ${level}`, cat: head.cat, icon: head.icon, time: meta.time, diff: meta, qs };
     }
 
     const DUELS = [
-      { id: "d1", opponent: "Moussa (Libreville)", targetScore: 2, reward: 25, qs: [BASE_BANK[0], BASE_BANK[4], BASE_BANK[6]] },
-      { id: "d2", opponent: "Sofia (Dakar)", targetScore: 2, reward: 25, qs: [BASE_BANK[1], BASE_BANK[5], BASE_BANK[8]] },
-      { id: "d3", opponent: "Lucas (Lyon)", targetScore: 3, reward: 35, qs: [BASE_BANK[7], BASE_BANK[8], BASE_BANK[9]] }
+      { id: "d1", opponent: "Moussa (Libreville)", targetScore: 2, reward: 25, qs: [BANK[0], BANK[5], BANK[7]] },
+      { id: "d2", opponent: "Sofia (Dakar)", targetScore: 2, reward: 25, qs: [BANK[1], BANK[6], BANK[10]] },
+      { id: "d3", opponent: "Lucas (Lyon)", targetScore: 3, reward: 35, qs: [BANK[8], BANK[10], BANK[11]] }
     ];
 
-    /* MUSIQUE HARMONIEUSE (Accords doux + mélodie) */
+    /* AUDIO */
     let audioCtx = null, musicTimer = null, currentTrack = null, isDucked = false;
     function ensureAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); }
     function playNote(freq, dur, vol, type = "sine") {
@@ -668,19 +590,17 @@
       gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
       gain.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + dur + 0.02);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur + 0.02);
     }
     function startTrack(track) {
       if (currentTrack === track && musicTimer) return;
       stopMusic(); currentTrack = track; if (!state.audioEnabled) return; ensureAudio();
-      const chords = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [174.61, 220.0, 349.23], [196.0, 246.94, 392.0]];
-      const melody = track === "lobby" ? [523.25, 659.25, 587.33, 493.88, 440.0, 523.25] : [659.25, 783.99, 659.25, 880.0, 783.99, 659.25];
+      const chords = [[261.63,329.63,392.0],[220.0,261.63,329.63],[174.61,220.0,349.23],[196.0,246.94,392.0]];
+      const melody = track === "lobby" ? [523.25,659.25,587.33,493.88,440.0,523.25] : [659.25,783.99,659.25,880.0,783.99,659.25];
       let step = 0;
       musicTimer = setInterval(() => {
         if (!state.audioEnabled || isDucked) return;
-        const chord = chords[Math.floor(step / 2) % chords.length];
-        chord.forEach(f => playNote(f, 1.4, 0.012, "sine"));
+        chords[Math.floor(step / 2) % chords.length].forEach(f => playNote(f, 1.4, 0.012, "sine"));
         playNote(melody[step % melody.length], 0.45, 0.022, "triangle");
         step++;
       }, track === "lobby" ? 780 : 480);
@@ -690,11 +610,11 @@
 
     const $ = (id) => document.getElementById(id);
     const isOnline = () => navigator.onLine;
-    let timerInterval = null, remainingSec = 20, quizSession = null;
+    let timerInterval = null, remainingSec = 20, session = null, answeredThisQ = false;
 
     window.bomiToast = function(msg) {
       const t = $("toast"); t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2700);
+      setTimeout(() => t.classList.remove("show"), 2800);
     };
 
     window.renderAccountUI = (user) => {
@@ -723,6 +643,19 @@
       $("rankMyLevel").textContent = `Niv. ${state.currentLevel}`;
       document.body.classList.toggle("mode-child", isChild);
 
+      const giftBanner = $("activeGiftBanner");
+      if (state.activeGift) {
+        giftBanner.classList.add("show");
+        $("activeGiftLabel").textContent = `🎁 Cadeau activé : ${state.activeGift}`;
+      } else giftBanner.classList.remove("show");
+
+      $("cnt5050").textContent = state.lifelines.fifty;
+      $("cntHint").textContent = state.lifelines.hint;
+      $("cntFriend").textContent = state.lifelines.friend;
+      $("btn5050").disabled = answeredThisQ || state.lifelines.fifty <= 0;
+      $("btnHint").disabled = answeredThisQ || state.lifelines.hint <= 0;
+      $("btnFriend").disabled = answeredThisQ || state.lifelines.friend <= 0;
+
       const bar = $("netBar");
       bar.classList.toggle("offline", !online);
       $("netStatusText").textContent = online ? "🟢 En ligne — Cloud, Moov & pubs actifs" : "🔴 Hors-ligne — Quiz dispo";
@@ -734,7 +667,7 @@
 
     function renderMap() {
       const start = Math.max(1, state.currentLevel - 1);
-      const levels = Array.from({ length: 6 }, (_, i) => getStageForLevel(start + i));
+      const levels = Array.from({ length: 6 }, (_, i) => getLevelPack(start + i));
       $("nodesList").innerHTML = levels.map(stage => {
         const isDone = stage.id < state.currentLevel;
         const isActive = stage.id === state.currentLevel;
@@ -749,7 +682,7 @@
                 <span class="diff-badge ${stage.diff.cls}">${stage.diff.label}</span>
               </div>
               <h4 class="node-title">${stage.icon} ${stage.title}</h4>
-              <p class="node-desc">+10 🪙 • ${stage.time}s</p>
+              <p class="node-desc">5 questions • Moyenne ≥ 2.5/5 • +10 🪙</p>
             </div>
           </div>`;
       }).join("");
@@ -801,6 +734,7 @@
     window.switchScreen = (id) => {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       $(id).classList.add("active");
+      document.body.classList.toggle("in-quiz", id === "screenQuiz");
       document.querySelectorAll(".dock-btn[data-screen]").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
       document.querySelectorAll(".sub-tab[data-screen]").forEach(b => b.classList.toggle("active", b.dataset.screen === id));
       if (id === "screenQuiz") startTrack("gameplay"); else startTrack("lobby");
@@ -812,13 +746,23 @@
 
     window.quitQuiz = () => { clearInterval(timerInterval); switchScreen("screenMap"); };
 
-    function runQuestion(qObj, badgeText, timeSec) {
-      $("levelBadgeTag").textContent = badgeText;
+    function renderQuizQuestion() {
+      answeredThisQ = false;
+      const qObj = session.qs[session.idx];
+      const total = session.qs.length;
+      const badge = session.mode === "level"
+        ? `${session.cat} • NIV ${session.level} • Q ${session.idx + 1}/${total}`
+        : `⚔️ ${session.opponent} • Q ${session.idx + 1}/${total}`;
+
+      $("levelBadgeTag").textContent = badge;
       $("questionBox").textContent = qObj.q;
       $("explanationBox").style.display = "none";
+      $("hintBox").style.display = "none";
       $("nextStepBtn").style.display = "none";
       $("choicesBox").innerHTML = qObj.opts.map((opt, i) => `<button class="choice-btn" onclick="verifyAnswer(${i})">${opt}</button>`).join("");
-      remainingSec = timeSec;
+      updateUI();
+
+      remainingSec = session.timeSec;
       $("timerSec").textContent = remainingSec;
       $("timerFill").style.width = "100%";
       $("timerPill").classList.remove("danger");
@@ -826,72 +770,122 @@
       timerInterval = setInterval(() => {
         remainingSec--;
         $("timerSec").textContent = Math.max(0, remainingSec);
-        $("timerFill").style.width = `${Math.max(0, (remainingSec / timeSec) * 100)}%`;
+        $("timerFill").style.width = `${Math.max(0, (remainingSec / session.timeSec) * 100)}%`;
         if (remainingSec <= 5) $("timerPill").classList.add("danger");
         if (remainingSec <= 0) { clearInterval(timerInterval); verifyAnswer(-1); }
       }, 1000);
-      switchScreen("screenQuiz");
     }
 
     window.enterLevel = (levelNum) => {
-      if (levelNum > state.currentLevel) return window.bomiToast("🔒 Termine d'abord le niveau en cours.");
-      const stage = getStageForLevel(levelNum);
-      quizSession = { mode: "level", level: levelNum, currentQ: stage };
-      runQuestion(stage, `${stage.cat} • NIVEAU ${stage.id} (${stage.diff.label})`, stage.time);
+      if (levelNum > state.currentLevel) return window.bomiToast("🔒 Niveau verrouillé : réussis d'abord le niveau en cours.");
+      const pack = getLevelPack(levelNum);
+      session = { mode: "level", level: levelNum, cat: pack.cat, qs: pack.qs, idx: 0, score: 0, timeSec: pack.time };
+      switchScreen("screenQuiz");
+      renderQuizQuestion();
     };
 
     window.startDuel = (duelId) => {
       const duel = DUELS.find(d => d.id === duelId);
-      quizSession = { mode: "duel", duel, idx: 0, score: 0, currentQ: duel.qs[0] };
-      runQuestion(duel.qs[0], `⚔️ DUEL vs ${duel.opponent} (1/3)`, 15);
+      session = { mode: "duel", duel, opponent: duel.opponent, qs: duel.qs, idx: 0, score: 0, timeSec: 15 };
+      switchScreen("screenQuiz");
+      renderQuizQuestion();
+    };
+
+    /* 3 BONUS */
+    window.useFiftyFifty = () => {
+      if (answeredThisQ || state.lifelines.fifty <= 0) return;
+      state.lifelines.fifty -= 1;
+      const ans = session.qs[session.idx].ans;
+      const btns = Array.from($("choicesBox").querySelectorAll(".choice-btn"));
+      const wrongBtns = btns.filter((_, i) => i !== ans);
+      wrongBtns.slice(0, 2).forEach(b => b.classList.add("hidden-opt"));
+      saveState(); updateUI();
+      window.bomiToast("✂️ 50/50 activé !");
+    };
+
+    window.useHint = () => {
+      if (answeredThisQ || state.lifelines.hint <= 0) return;
+      state.lifelines.hint -= 1;
+      const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
+      $("hintBox").textContent = `💡 Indice : la réponse commence par « ${ansText[0]} » (${ansText.length} caractères).`;
+      $("hintBox").style.display = "block";
+      saveState(); updateUI();
+    };
+
+    window.useFriend = () => {
+      if (answeredThisQ || state.lifelines.friend <= 0) return;
+      state.lifelines.friend -= 1;
+      const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
+      $("hintBox").textContent = `📞 Appel ami : « Je pense que c'est ${ansText} ! »`;
+      $("hintBox").style.display = "block";
+      saveState(); updateUI();
     };
 
     window.verifyAnswer = (selected) => {
+      if (answeredThisQ) return;
+      answeredThisQ = true;
       clearInterval(timerInterval);
-      const qObj = quizSession.currentQ;
+      updateUI();
+
+      const qObj = session.qs[session.idx];
       const btns = $("choicesBox").querySelectorAll(".choice-btn");
       btns.forEach(b => b.disabled = true);
       const ok = selected === qObj.ans;
-      if (ok) btns[selected].classList.add("correct");
+
+      if (ok) { btns[selected].classList.add("correct"); session.score += 1; }
       else { if (selected >= 0) btns[selected].classList.add("wrong"); btns[qObj.ans].classList.add("correct"); }
 
-      if (quizSession.mode === "level") {
-        if (ok && quizSession.level === state.currentLevel) {
-          state.currentLevel += 1; state.levelsWonToday += 1; state.coins += 10;
-          saveState(); updateUI(); playCoinSfx();
-          window.bomiToast("🎉 Étape validée (+10 pièces) ! Retour à la route...");
-        } else {
-          window.bomiToast(ok ? "✅ Bonne réponse !" : (selected === -1 ? "⏱️ Temps écoulé !" : "❌ Mauvaise réponse."));
-        }
-        $("nextStepBtn").textContent = "Retour à la route →";
-        $("nextStepBtn").onclick = () => switchScreen("screenMap");
-      } else {
-        if (ok) quizSession.score += 1;
-        const isLast = quizSession.idx >= quizSession.duel.qs.length - 1;
-        $("nextStepBtn").textContent = isLast ? "Terminer le duel" : "Question suivante →";
-        $("nextStepBtn").onclick = () => {
-          if (!isLast) {
-            quizSession.idx += 1; quizSession.currentQ = quizSession.duel.qs[quizSession.idx];
-            runQuestion(quizSession.currentQ, `⚔️ DUEL vs ${quizSession.duel.opponent} (${quizSession.idx + 1}/3)`, 15);
-          } else {
-            if (quizSession.score >= quizSession.duel.targetScore) {
-              state.coins += quizSession.duel.reward; state.duelsWonToday += 1; state.duelsCompleted[quizSession.duel.id] = true;
-              saveState(); updateUI(); playCoinSfx();
-              window.bomiToast(`🏆 Duel gagné (${quizSession.score}/3) ! +${quizSession.duel.reward} pièces`);
-            } else window.bomiToast(`Duel perdu (${quizSession.score}/3).`);
-            switchScreen("screenDuel");
-          }
-        };
-      }
       $("explanationBox").textContent = "💡 " + qObj.exp;
       $("explanationBox").style.display = "block";
+
+      const isLast = session.idx >= session.qs.length - 1;
+      if (!isLast) {
+        $("nextStepBtn").textContent = "Question suivante →";
+        $("nextStepBtn").onclick = () => { session.idx += 1; renderQuizQuestion(); };
+      } else if (session.mode === "level") {
+        const note = session.score;
+        const passed = note >= 2.5; // moyenne sur 5
+        $("nextStepBtn").textContent = passed ? `Note ${note}/5 — Retour à la route` : `Note ${note}/5 — Recommencer le niveau`;
+        $("nextStepBtn").onclick = () => {
+          if (passed) {
+            if (session.level === state.currentLevel) {
+              state.currentLevel += 1;
+              state.levelsWonToday += 1;
+              state.coins += 10;
+              saveState(); updateUI(); playCoinSfx();
+              window.bomiToast(`🎉 Note ${note}/5 ! Niveau ${session.level} validé (+10 pièces)`);
+            }
+            switchScreen("screenMap");
+          } else {
+            window.bomiToast(`⚠️ Note ${note}/5 (< 2.5/5) : recommence le niveau ${session.level}.`);
+            enterLevel(session.level);
+          }
+        };
+      } else {
+        $("nextStepBtn").textContent = `Résultat duel (${session.score}/3) →`;
+        $("nextStepBtn").onclick = () => {
+          if (session.score >= session.duel.targetScore) {
+            state.coins += session.duel.reward; state.duelsWonToday += 1; state.duelsCompleted[session.duel.id] = true;
+            saveState(); updateUI(); playCoinSfx();
+            window.bomiToast(`🏆 Duel gagné (${session.score}/3) ! +${session.duel.reward} pièces`);
+          } else window.bomiToast(`Duel perdu (${session.score}/3).`);
+          switchScreen("screenDuel");
+        };
+      }
       $("nextStepBtn").style.display = "block";
     };
 
+    /* CADEAUX ACTIVÉS EN DIRECT */
     window.redeemGift = (cost, label) => {
       if (state.coins < cost) return window.bomiToast(`Il te faut ${cost} pièces (tu as ${state.coins}).`);
-      state.coins -= cost; state.gifts.push(label); saveState(); updateUI(); playCoinSfx();
-      window.bomiToast(`🎁 ${label} débloqué !`);
+      state.coins -= cost;
+      state.gifts.push(label);
+      state.activeGift = label;
+      state.lifelines.fifty += 2;
+      state.lifelines.hint += 2;
+      state.lifelines.friend += 2;
+      saveState(); updateUI(); playCoinSfx();
+      window.bomiToast(`🎁 ${label} activé en direct !`);
     };
 
     function validateMoovInput(priceLabel) {
@@ -939,7 +933,7 @@
 
     $("audioToggleBtn").onclick = () => {
       state.audioEnabled = !state.audioEnabled; saveState(); updateUI();
-      if (state.audioEnabled) startTrack($("screenQuiz").classList.contains("active") ? "gameplay" : "lobby"); else stopMusic();
+      if (state.audioEnabled) startTrack(document.body.classList.contains("in-quiz") ? "gameplay" : "lobby"); else stopMusic();
     };
 
     $("modeToggleBtn").onclick = () => {
@@ -959,15 +953,11 @@
     $("continuePlayBtn").onclick = () => enterLevel(state.currentLevel);
     document.querySelectorAll("[data-screen]").forEach(btn => btn.onclick = () => switchScreen(btn.dataset.screen));
 
-    /* Compteur d'ambiance sur l'écran d'accueil (boucle longue, jamais bloquante) */
     const splashStart = Date.now();
     setInterval(() => {
       const s = Math.floor((Date.now() - splashStart) / 1000);
-      const mm = String(Math.floor(s / 60)).padStart(2, "0");
-      const ss = String(s % 60).padStart(2, "0");
-      $("splashElapsed").textContent = `Ambiance active • ${mm}:${ss}`;
+      $("splashElapsed").textContent = `Ambiance active • ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
     }, 1000);
-
     $("skipSplashBtn").onclick = () => $("splashScreen").classList.add("hide");
     $("replaySplashBtn").onclick = () => $("splashScreen").classList.remove("hide");
 
