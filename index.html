@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#071426" />
   <title>Bomi Quiz — L'Odyssée Infinie du Savoir</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +38,7 @@
     body {
       background: linear-gradient(180deg, #091d3a 0%, #103252 48%, #0d2e2a 100%);
       color: var(--text-main);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -183,35 +185,37 @@
     .diff-hard { background: rgba(249,115,22,0.24); color: #fdba74; }
     .diff-expert { background: rgba(239,68,68,0.25); color: #fca5a5; }
 
-    /* ============================================================
-       VRAI PLEIN ÉCRAN POUR LE NIVEAU
-       ============================================================ */
+    /* VRAI PLEIN ÉCRAN MOBILE (100dvh) */
     #screenQuiz.active {
       position: fixed;
       inset: 0;
       z-index: 120;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       max-width: none;
-      padding: 18px;
+      padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 14px);
       overflow-y: auto;
-      background: radial-gradient(circle at top, #133b66 0%, #071426 70%);
-      justify-content: space-between;
+      background: radial-gradient(circle at top, #133b66 0%, #071426 75%);
+      display: flex;
+      flex-direction: column;
     }
 
     .quiz-fullscreen-inner {
       width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: calc(100vh - 36px);
+      max-width: 100%;
+      flex: 1;
+      min-height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card { background: rgba(15,23,42,0.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    #screenQuiz .card { flex: 1; border-radius: 18px; padding: 16px 14px; justify-content: space-between; }
+
     .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    #screenQuiz .quiz-top .icon-btn, #screenQuiz .timer-pill { white-space: nowrap; flex-shrink: 0; }
     .timer-pill { background: rgba(251,191,36,0.16); border: 1px solid rgba(251,191,36,0.45); color: #fde047; font-weight: 900; font-size: 0.84rem; padding: 5px 10px; border-radius: 999px; }
     .timer-pill.danger { background: rgba(239,68,68,0.22); border-color: var(--danger); color: #fca5a5; }
     .timer-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
@@ -225,7 +229,9 @@
     .hint-box { display: none; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.45); color: #fef08a; border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; }
 
     .choices { display: flex; flex-direction: column; gap: 9px; }
+    #screenQuiz .choices { flex: 1; justify-content: center; gap: 11px; }
     .choice-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); padding: 13px 15px; border-radius: 14px; cursor: pointer; font-size: 0.95rem; }
+    #screenQuiz .choice-btn { padding: 16px 15px; font-size: 1rem; border-radius: 15px; }
     .choice-btn.hidden-opt { opacity: 0.2; pointer-events: none; text-decoration: line-through; }
     .choice-btn.correct { background: rgba(34,197,94,0.28); border-color: #22c55e; color: #dcfce7; font-weight: 700; }
     .choice-btn.wrong { background: rgba(239,68,68,0.28); border-color: #ef4444; color: #fecaca; }
@@ -239,10 +245,7 @@
     }
 
     /* CANVAS FEUX D'ARTIFICE */
-    #fireworksCanvas {
-      position: fixed; inset: 0; width: 100vw; height: 100vh;
-      pointer-events: none; z-index: 160; display: none;
-    }
+    #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; pointer-events: none; z-index: 160; display: none; }
     #fireworksCanvas.active { display: block; }
 
     .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
@@ -532,7 +535,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "bomi_odyssey_v8";
+    const STORAGE_KEY = "bomi_odyssey_v9";
     const MOOV_NUMBER = "065724456";
     const todayKey = new Date().toISOString().slice(0, 10);
 
@@ -562,7 +565,6 @@
       updateUI(); renderMap();
     };
 
-    /* BANQUE MULTI-THÈMES MÉLANGÉS */
     const BANK = [
       { diff: 1, cat: "CULTURE • GABON", icon: "🇬🇦", q: "Quelle est la capitale du Gabon ?", opts: ["Port-Gentil", "Libreville", "Franceville", "Oyem"], ans: 1, exp: "Libreville est la capitale du Gabon." },
       { diff: 1, cat: "ANIMAUX", icon: "🐘", q: "Quel animal terrestre possède la plus longue trompe ?", opts: ["Le tapir", "L'éléphant", "Le sanglier", "L'hippopotame"], ans: 1, exp: "L'éléphant." },
@@ -604,12 +606,8 @@
         const indexedOpts = base.opts.map((txt, idx) => ({ txt, isCorrect: idx === base.ans }));
         const mixedOpts = shuffleArray(indexedOpts);
         out.push({
-          cat: base.cat,
-          icon: base.icon,
-          q: base.q,
-          opts: mixedOpts.map(o => o.txt),
-          ans: mixedOpts.findIndex(o => o.isCorrect),
-          exp: base.exp
+          cat: base.cat, icon: base.icon, q: base.q,
+          opts: mixedOpts.map(o => o.txt), ans: mixedOpts.findIndex(o => o.isCorrect), exp: base.exp
         });
       }
       return out;
@@ -638,13 +636,7 @@
         for (let i = 0; i < 34; i++) {
           const ang = (Math.PI * 2 * i) / 34;
           const spd = 2.2 + Math.random() * 4.5;
-          fwParticles.push({
-            x: cx, y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            life: 55 + Math.random() * 25,
-            color: colors[Math.floor(Math.random() * colors.length)]
-          });
+          fwParticles.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 55 + Math.random() * 25, color: colors[Math.floor(Math.random() * colors.length)] });
         }
       }
       fwCanvas.classList.add("active");
@@ -691,10 +683,7 @@
       }, track === "lobby" ? 780 : 480);
     }
     function stopMusic() { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } currentTrack = null; }
-    function playWinFanfare() {
-      ensureAudio();
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => setTimeout(() => playNote(f, 0.22, 0.055, "triangle"), idx * 75));
-    }
+    function playWinFanfare() { ensureAudio(); [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => setTimeout(() => playNote(f, 0.22, 0.055, "triangle"), idx * 75)); }
 
     const $ = (id) => document.getElementById(id);
     const isOnline = () => navigator.onLine;
@@ -753,27 +742,16 @@
 
     function renderMap() {
       const start = Math.max(1, state.currentLevel - 1);
-      const levels = Array.from({ length: 6 }, (_, i) => {
-        const lvl = start + i;
-        return { id: lvl, title: `Étape ${lvl}`, diff: getDifficultyMeta(lvl) };
-      });
+      const levels = Array.from({ length: 6 }, (_, i) => ({ id: start + i, title: `Étape ${start + i}`, diff: getDifficultyMeta(start + i) }));
       $("nodesList").innerHTML = levels.map(stage => {
-        const isDone = stage.id < state.currentLevel;
-        const isActive = stage.id === state.currentLevel;
+        const isDone = stage.id < state.currentLevel, isActive = stage.id === state.currentLevel;
         const icon = isDone ? "✓" : (isActive ? stage.id : "🔒");
         const cls = isDone ? "done" : (isActive ? "active unlocked" : "locked");
-        return `
-          <div class="level-node-row">
-            <div class="node-pin ${cls}" onclick="enterLevel(${stage.id})">${icon}</div>
-            <div class="node-details" style="opacity:${isActive || isDone ? 1 : 0.6}">
-              <div class="node-top">
-                <span class="node-tag">MIX THÈMES • NIV ${stage.id}</span>
-                <span class="diff-badge ${stage.diff.cls}">${stage.diff.label}</span>
-              </div>
-              <h4 class="node-title">🎲 ${stage.title}</h4>
-              <p class="node-desc">5 questions mélangées • Moyenne ≥ 2.5/5</p>
-            </div>
-          </div>`;
+        return `<div class="level-node-row"><div class="node-pin ${cls}" onclick="enterLevel(${stage.id})">${icon}</div>
+          <div class="node-details" style="opacity:${isActive || isDone ? 1 : 0.6}">
+            <div class="node-top"><span class="node-tag">MIX THÈMES • NIV ${stage.id}</span><span class="diff-badge ${stage.diff.cls}">${stage.diff.label}</span></div>
+            <h4 class="node-title">🎲 ${stage.title}</h4><p class="node-desc">5 questions mélangées • Moyenne ≥ 2.5/5</p>
+          </div></div>`;
       }).join("");
     }
 
@@ -836,28 +814,17 @@
 
     function renderQuizQuestion() {
       answeredThisQ = false;
-      const qObj = session.qs[session.idx];
-      const total = session.qs.length;
-      const badge = session.mode === "level"
-        ? `${qObj.icon} ${qObj.cat} • NIV ${session.level} • Q ${session.idx + 1}/${total}`
-        : `⚔️ ${session.opponent} • Q ${session.idx + 1}/${total}`;
-
-      $("levelBadgeTag").textContent = badge;
+      const qObj = session.qs[session.idx], total = session.qs.length;
+      $("levelBadgeTag").textContent = session.mode === "level" ? `${qObj.icon} ${qObj.cat} • NIV ${session.level} • Q ${session.idx + 1}/${total}` : `⚔️ ${session.opponent} • Q ${session.idx + 1}/${total}`;
       $("questionBox").textContent = qObj.q;
-      $("explanationBox").style.display = "none";
-      $("hintBox").style.display = "none";
-      $("nextStepBtn").style.display = "none";
+      $("explanationBox").style.display = "none"; $("hintBox").style.display = "none"; $("nextStepBtn").style.display = "none";
       $("choicesBox").innerHTML = qObj.opts.map((opt, i) => `<button class="choice-btn" onclick="verifyAnswer(${i})">${opt}</button>`).join("");
       updateUI();
-
       remainingSec = session.timeSec;
-      $("timerSec").textContent = remainingSec;
-      $("timerFill").style.width = "100%";
-      $("timerPill").classList.remove("danger");
+      $("timerSec").textContent = remainingSec; $("timerFill").style.width = "100%"; $("timerPill").classList.remove("danger");
       clearInterval(timerInterval);
       timerInterval = setInterval(() => {
-        remainingSec--;
-        $("timerSec").textContent = Math.max(0, remainingSec);
+        remainingSec--; $("timerSec").textContent = Math.max(0, remainingSec);
         $("timerFill").style.width = `${Math.max(0, (remainingSec / session.timeSec) * 100)}%`;
         if (remainingSec <= 5) $("timerPill").classList.add("danger");
         if (remainingSec <= 0) { clearInterval(timerInterval); verifyAnswer(-1); }
@@ -867,26 +834,21 @@
     window.enterLevel = (levelNum) => {
       if (levelNum > state.currentLevel) return window.bomiToast("🔒 Niveau verrouillé : réussis d'abord le niveau en cours.");
       const meta = getDifficultyMeta(levelNum);
-      const qs = buildMixedQuestions(meta.tier, 5);
-      session = { mode: "level", level: levelNum, qs, idx: 0, score: 0, timeSec: meta.time };
-      switchScreen("screenQuiz");
-      renderQuizQuestion();
+      session = { mode: "level", level: levelNum, qs: buildMixedQuestions(meta.tier, 5), idx: 0, score: 0, timeSec: meta.time };
+      switchScreen("screenQuiz"); renderQuizQuestion();
     };
 
     window.startDuel = (duelId) => {
       const duel = DUELS.find(d => d.id === duelId);
-      const qs = buildMixedQuestions(3, 3);
-      session = { mode: "duel", duel, opponent: duel.opponent, qs, idx: 0, score: 0, timeSec: 15 };
-      switchScreen("screenQuiz");
-      renderQuizQuestion();
+      session = { mode: "duel", duel, opponent: duel.opponent, qs: buildMixedQuestions(3, 3), idx: 0, score: 0, timeSec: 15 };
+      switchScreen("screenQuiz"); renderQuizQuestion();
     };
 
     window.useFiftyFifty = () => {
       if (answeredThisQ || state.lifelines.fifty <= 0) return;
       state.lifelines.fifty -= 1;
       const ans = session.qs[session.idx].ans;
-      const btns = Array.from($("choicesBox").querySelectorAll(".choice-btn"));
-      btns.filter((_, i) => i !== ans).slice(0, 2).forEach(b => b.classList.add("hidden-opt"));
+      Array.from($("choicesBox").querySelectorAll(".choice-btn")).filter((_, i) => i !== ans).slice(0, 2).forEach(b => b.classList.add("hidden-opt"));
       saveState(); updateUI();
     };
 
@@ -895,8 +857,7 @@
       state.lifelines.hint -= 1;
       const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
       $("hintBox").textContent = `💡 Indice : commence par « ${ansText[0]} » (${ansText.length} lettres).`;
-      $("hintBox").style.display = "block";
-      saveState(); updateUI();
+      $("hintBox").style.display = "block"; saveState(); updateUI();
     };
 
     window.useFriend = () => {
@@ -904,65 +865,37 @@
       state.lifelines.friend -= 1;
       const ansText = session.qs[session.idx].opts[session.qs[session.idx].ans];
       $("hintBox").textContent = `📞 Appel ami : « Je vote pour ${ansText} ! »`;
-      $("hintBox").style.display = "block";
-      saveState(); updateUI();
+      $("hintBox").style.display = "block"; saveState(); updateUI();
     };
 
     window.verifyAnswer = (selected) => {
       if (answeredThisQ) return;
-      answeredThisQ = true;
-      clearInterval(timerInterval);
-      updateUI();
-
-      const qObj = session.qs[session.idx];
-      const btns = $("choicesBox").querySelectorAll(".choice-btn");
+      answeredThisQ = true; clearInterval(timerInterval); updateUI();
+      const qObj = session.qs[session.idx], btns = $("choicesBox").querySelectorAll(".choice-btn");
       btns.forEach(b => b.disabled = true);
       const ok = selected === qObj.ans;
-
-      if (ok) {
-        btns[selected].classList.add("correct");
-        session.score += 1;
-        launchFireworks();
-        playWinFanfare();
-        window.bomiToast("🎆 Bravo ! Bonne réponse !");
-      } else {
-        if (selected >= 0) btns[selected].classList.add("wrong");
-        btns[qObj.ans].classList.add("correct");
-        window.bomiToast(selected === -1 ? "⏱️ Temps écoulé !" : "❌ Raté !");
-      }
-
-      $("explanationBox").textContent = "💡 " + qObj.exp;
-      $("explanationBox").style.display = "block";
+      if (ok) { btns[selected].classList.add("correct"); session.score += 1; launchFireworks(); playWinFanfare(); window.bomiToast("🎆 Bravo ! Bonne réponse !"); }
+      else { if (selected >= 0) btns[selected].classList.add("wrong"); btns[qObj.ans].classList.add("correct"); window.bomiToast(selected === -1 ? "⏱️ Temps écoulé !" : "❌ Raté !"); }
+      $("explanationBox").textContent = "💡 " + qObj.exp; $("explanationBox").style.display = "block";
 
       const isLast = session.idx >= session.qs.length - 1;
       if (!isLast) {
         $("nextStepBtn").textContent = "Suivant →";
         $("nextStepBtn").onclick = () => { session.idx += 1; renderQuizQuestion(); };
       } else if (session.mode === "level") {
-        const note = session.score;
-        const passed = note >= 2.5;
+        const note = session.score, passed = note >= 2.5;
         $("nextStepBtn").textContent = passed ? `Note ${note}/5 — Retour à la route` : `Note ${note}/5 — Recommencer le niveau`;
         $("nextStepBtn").onclick = () => {
           if (passed) {
-            if (session.level === state.currentLevel) {
-              state.currentLevel += 1; state.levelsWonToday += 1; state.coins += 10;
-              saveState(); updateUI(); launchFireworks();
-              window.bomiToast(`🎉 Note ${note}/5 ! Niveau ${session.level} validé (+10 pièces)`);
-            }
+            if (session.level === state.currentLevel) { state.currentLevel += 1; state.levelsWonToday += 1; state.coins += 10; saveState(); updateUI(); launchFireworks(); window.bomiToast(`🎉 Note ${note}/5 ! Niveau ${session.level} validé (+10 pièces)`); }
             switchScreen("screenMap");
-          } else {
-            window.bomiToast(`⚠️ Note ${note}/5 (< 2.5/5) : recommence le niveau ${session.level}.`);
-            enterLevel(session.level);
-          }
+          } else { window.bomiToast(`⚠️ Note ${note}/5 (< 2.5/5) : recommence le niveau ${session.level}.`); enterLevel(session.level); }
         };
       } else {
         $("nextStepBtn").textContent = `Résultat duel (${session.score}/3) →`;
         $("nextStepBtn").onclick = () => {
-          if (session.score >= session.duel.targetScore) {
-            state.coins += session.duel.reward; state.duelsWonToday += 1; state.duelsCompleted[session.duel.id] = true;
-            saveState(); updateUI(); launchFireworks();
-            window.bomiToast(`🏆 Duel gagné (${session.score}/3) ! +${session.duel.reward} pièces`);
-          } else window.bomiToast(`Duel perdu (${session.score}/3).`);
+          if (session.score >= session.duel.targetScore) { state.coins += session.duel.reward; state.duelsWonToday += 1; state.duelsCompleted[session.duel.id] = true; saveState(); updateUI(); launchFireworks(); window.bomiToast(`🏆 Duel gagné (${session.score}/3) ! +${session.duel.reward} pièces`); }
+          else window.bomiToast(`Duel perdu (${session.score}/3).`);
           switchScreen("screenDuel");
         };
       }
@@ -973,8 +906,7 @@
       if (state.coins < cost) return window.bomiToast(`Il te faut ${cost} pièces (tu as ${state.coins}).`);
       state.coins -= cost; state.gifts.push(label); state.activeGift = label;
       state.lifelines.fifty += 2; state.lifelines.hint += 2; state.lifelines.friend += 2;
-      saveState(); updateUI(); playWinFanfare(); launchFireworks();
-      window.bomiToast(`🎁 ${label} activé en direct !`);
+      saveState(); updateUI(); playWinFanfare(); launchFireworks(); window.bomiToast(`🎁 ${label} activé en direct !`);
     };
 
     function validateMoovInput(priceLabel) {
@@ -983,9 +915,7 @@
       const ref = $("moovRefInput").value.trim();
       if (ref.length < 4) { window.bomiToast(`Référence SMS requise (${MOOV_NUMBER}).`); return false; }
       if (state.pendingMoovRefs.includes(ref)) { window.bomiToast("⚠️ Référence déjà utilisée."); return false; }
-      state.pendingMoovRefs.push(ref); saveState();
-      window.bomiToast(`📱 Dépôt ${priceLabel} enregistré.`);
-      return true;
+      state.pendingMoovRefs.push(ref); saveState(); window.bomiToast(`📱 Dépôt ${priceLabel} enregistré.`); return true;
     }
 
     window.submitMoovDeposit = (amount, priceLabel) => { if (validateMoovInput(priceLabel)) { state.coins += amount; saveState(); updateUI(); playWinFanfare(); } };
@@ -995,11 +925,7 @@
       if (state.mode === "child") return window.bomiToast("🔒 Géré par l'Espace Parent.");
       if (!("Notification" in window)) return window.bomiToast("Notifications non supportées.");
       const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
-      if (perm === "granted") {
-        state.remindersEnabled = !state.remindersEnabled; saveState(); updateUI();
-        if (state.remindersEnabled) new Notification("Bomi Quiz", { body: `Niveau ${state.currentLevel} t'attend !` });
-        window.bomiToast(state.remindersEnabled ? "🔔 Rappels activés !" : "🔕 Rappels en pause.");
-      }
+      if (perm === "granted") { state.remindersEnabled = !state.remindersEnabled; saveState(); updateUI(); if (state.remindersEnabled) new Notification("Bomi Quiz", { body: `Niveau ${state.currentLevel} t'attend !` }); window.bomiToast(state.remindersEnabled ? "🔔 Rappels activés !" : "🔕 Rappels en pause."); }
     };
 
     $("watchAdBtn").onclick = () => {
@@ -1007,52 +933,22 @@
       if (state.adClaimsToday >= 5) return window.bomiToast("Limite atteinte (5/5).");
       isDucked = true; $("adModal").classList.add("open"); $("closeAdBtn").disabled = true;
       let sec = 5; $("videoCountdown").textContent = `Lecture en cours... ${sec}s`;
-      const t = setInterval(() => {
-        sec--;
-        if (sec > 0) $("videoCountdown").textContent = `Lecture en cours... ${sec}s`;
-        else { clearInterval(t); $("videoCountdown").textContent = "✅ Vidéo terminée !"; $("closeAdBtn").disabled = false; }
-      }, 1000);
+      const t = setInterval(() => { sec--; if (sec > 0) $("videoCountdown").textContent = `Lecture en cours... ${sec}s`; else { clearInterval(t); $("videoCountdown").textContent = "✅ Vidéo terminée !"; $("closeAdBtn").disabled = false; } }, 1000);
     };
 
-    $("closeAdBtn").onclick = () => {
-      $("adModal").classList.remove("open"); isDucked = false;
-      state.coins += 10; state.adClaimsToday++; saveState(); updateUI(); playWinFanfare();
-      window.bomiToast("+10 pièces ajoutées !");
-    };
-
-    $("audioToggleBtn").onclick = () => {
-      state.audioEnabled = !state.audioEnabled; saveState(); updateUI();
-      if (state.audioEnabled) startTrack($("screenQuiz").classList.contains("active") ? "gameplay" : "lobby"); else stopMusic();
-    };
-
-    $("modeToggleBtn").onclick = () => {
-      if (state.mode === "child") {
-        if (prompt("Code PIN parental (1234) :") !== state.parentPin) return window.bomiToast("PIN incorrect.");
-        state.mode = "adult";
-      } else state.mode = "child";
-      saveState(); updateUI();
-      window.bomiToast(state.mode === "child" ? "Mode Enfant (0 pub)" : "Mode Adulte");
-    };
-
-    $("googleAuthBtn").onclick = () => {
-      if (!window.__BOMI_AUTH__) return window.bomiToast("Service Google indisponible.");
-      if (window.__BOMI_AUTH__.user) window.__BOMI_AUTH__.logout(); else window.__BOMI_AUTH__.loginGoogle();
-    };
-
+    $("closeAdBtn").onclick = () => { $("adModal").classList.remove("open"); isDucked = false; state.coins += 10; state.adClaimsToday++; saveState(); updateUI(); playWinFanfare(); window.bomiToast("+10 pièces ajoutées !"); };
+    $("audioToggleBtn").onclick = () => { state.audioEnabled = !state.audioEnabled; saveState(); updateUI(); if (state.audioEnabled) startTrack($("screenQuiz").classList.contains("active") ? "gameplay" : "lobby"); else stopMusic(); };
+    $("modeToggleBtn").onclick = () => { if (state.mode === "child") { if (prompt("Code PIN parental (1234) :") !== state.parentPin) return window.bomiToast("PIN incorrect."); state.mode = "adult"; } else state.mode = "child"; saveState(); updateUI(); window.bomiToast(state.mode === "child" ? "Mode Enfant (0 pub)" : "Mode Adulte"); };
+    $("googleAuthBtn").onclick = () => { if (!window.__BOMI_AUTH__) return window.bomiToast("Service Google indisponible."); if (window.__BOMI_AUTH__.user) window.__BOMI_AUTH__.logout(); else window.__BOMI_AUTH__.loginGoogle(); };
     $("continuePlayBtn").onclick = () => enterLevel(state.currentLevel);
     document.querySelectorAll("[data-screen]").forEach(btn => btn.onclick = () => switchScreen(btn.dataset.screen));
 
     const splashStart = Date.now();
-    setInterval(() => {
-      const s = Math.floor((Date.now() - splashStart) / 1000);
-      $("splashElapsed").textContent = `Ambiance active • ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-    }, 1000);
+    setInterval(() => { const s = Math.floor((Date.now() - splashStart) / 1000); $("splashElapsed").textContent = `Ambiance active • ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }, 1000);
     $("skipSplashBtn").onclick = () => $("splashScreen").classList.add("hide");
     $("replaySplashBtn").onclick = () => $("splashScreen").classList.remove("hide");
 
-    window.addEventListener("online", updateUI);
-    window.addEventListener("offline", updateUI);
-
+    window.addEventListener("online", updateUI); window.addEventListener("offline", updateUI);
     updateUI(); renderMap(); renderDaily(); renderDuels();
     if (isOnline()) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {} }
     document.body.addEventListener("pointerdown", () => { if (!currentTrack && state.audioEnabled) startTrack("lobby"); }, { once: true });
